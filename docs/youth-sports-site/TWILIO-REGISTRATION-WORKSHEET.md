@@ -4,6 +4,8 @@ Internal planning aid. Not public site content. Nothing here has been submitted,
 
 **Status (2026-12-03): public pages are published and verified on production** (merge commit `1e2deef`, `npm run verify:site` 213/213 against https://jasada.com).
 
+**Update (2026-12-03, homepage refresh, merge `9ea61f9`):** the corporate homepage, header and footer were redesigned. The six URLs below and their policy text are unchanged (body text verified identical) and were re-verified live without authentication (`verify:site` 374/374 on production). The footer now carries the copyright "Copyright © 1983–2026 JASADA, LLC — All rights reserved." Nothing was submitted to Twilio.
+
 ## Final public URLs (live, no authentication)
 
 | Page | URL |

@@ -79,3 +79,11 @@ Merge commit `1e2deef` on `main`; deployment `jasada-consulting-d60bqwku7`, stat
 - ESLint, `tsc` and `next build` pass.
 - `npm run verify:site` against a local production build: all checks pass (241), including new checks that each history fact appears exactly once, the IBM historical statement is present, "call us today" is gone, "contact us today" links to `#contact`, and no Knockouts reference exists on any page.
 - Browser checks, desktop and 390px: collapsed state shows the full introductory paragraph, expanding adds only the remaining paragraphs (introduction appears once), collapsing restores the original height, no horizontal overflow, link scrolls to the contact section.
+
+## Homepage refresh and final refinements (production, 2026-12-03)
+
+Merge `9ea61f9`, deployment `jasada-consulting-eb66ol9yx`. Full results are in `docs/homepage-refresh/README.md`.
+
+- `BASE_URL=https://jasada.com npm run verify:site`: ALL CHECKS PASSED (374).
+- `/youth-sports-site`, `/privacy`, `/terms`, `/sms-terms`, `/sms-opt-in` and `/support` return 200 without authentication on `jasada.com` and `www.jasada.com`; body text of all six is identical to the earlier production content. `robots.txt` and `sitemap.xml` return 200.
+- No horizontal overflow: 84 page and width combinations (7 pages by 12 widths).
