@@ -73,7 +73,7 @@ export const HISTORY_LEAD =
 export const HISTORY_CONTINUED: readonly string[] = [
   "Ventures have included wholesaling, software with a Jeopardy controller for Desert Shadows Elementary School in Arizona, inventory control for Hazelwood Enterprises in New Mexico, and, in January 1989, JASADA, Inc. was created to become an IBM Application Specialist Firm with its first customer being Futures for Children.",
   "Historically, as an IBM Application Specialist Firm, JASADA, Inc. did work for the New Mexico Horse Racing Commission. This package was sold to Washington State's Horse Racing Commission. JASADA, Inc. became an IBM Authorized Marketing Assistant with the contract and sale to Washington State. These IBM relationships are part of JASADA, Inc.'s history and do not represent current IBM authorizations.",
-  "The JASADA logo represents a diversified approach with unified operating entities. JASADA Trucking, Inc. was the first member of the 2012 renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC. The JASADA emblem was originally registered with the State of New Mexico's Secretary of State in February 1989.",
+  "The JASADA logo represents a diversified approach with unified operating entities. JASADA Trucking, Inc. was the first member of the 2012 renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC. JASADA Trucking, Inc. was later sold, and JASADA Venture Capital, LLC was later shut down. The JASADA emblem was originally registered with the State of New Mexico's Secretary of State in February 1989.",
 ];
 
 export type TimelineEntry = {
@@ -119,7 +119,8 @@ export const TIMELINE: readonly TimelineEntry[] = [
   {
     when: "2012",
     title: "A renewed direction",
-    text: "JASADA Trucking, Inc. is the first member of the renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC.",
+    text: "JASADA Trucking, Inc. was the first member of the renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC. JASADA Trucking, Inc. was later sold, and JASADA Venture Capital, LLC was later shut down.",
+    historical: true,
   },
   {
     when: "Today",
@@ -129,7 +130,7 @@ export const TIMELINE: readonly TimelineEntry[] = [
 ];
 
 export const TIMELINE_NOTE =
-  "Entries tagged Historical describe past work and relationships. They are not current IBM authorizations or current operations.";
+  "Entries tagged Historical describe past work, relationships and entities. They are not current IBM authorizations or current operations.";
 
 /* ——— Why JASADA? ——— */
 

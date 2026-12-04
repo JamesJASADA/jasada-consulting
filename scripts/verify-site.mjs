@@ -234,6 +234,7 @@ for (const phrase of [
   "These IBM relationships are part of JASADA, Inc.'s history and do not represent current IBM authorizations",
   "The JASADA logo represents a diversified approach with unified operating entities",
   "JASADA Trucking, Inc. was the first member of the 2012 renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC",
+  "JASADA Trucking, Inc. was later sold, and JASADA Venture Capital, LLC was later shut down",
   "The JASADA emblem was originally registered with the State of New Mexico's Secretary of State in February 1989",
 ]) {
   check(
@@ -250,14 +251,15 @@ check(
 // Timeline
 const timelineItems = homeHtml.match(/class="jh-timeline__item[ "]/g) ?? [];
 check(timelineItems.length === 7, `timeline has 7 milestones (${timelineItems.length})`);
-check((homeHtml.match(/class="jh-tag">Historical</g) ?? []).length === 2, "two IBM-era milestones are tagged Historical");
+check((homeHtml.match(/class="jh-tag">Historical</g) ?? []).length === 3, "IBM-era and 2012 milestones are tagged Historical");
+check(occurrences("was later sold") === 2 && occurrences("was later shut down") === 2, "sale of JASADA Trucking and closure of Venture Capital are stated (timeline and narrative)");
 for (const phrase of ["1983", "January 1989", "February 1989", "2012", "Today"]) {
   check(
     new RegExp(`<p class="jh-timeline__when"><span>${phrase}</span>`).test(homeHtml),
     `timeline includes the ${phrase} milestone`,
   );
 }
-check(home.includes("Entries tagged Historical describe past work"), "timeline explains the Historical tag");
+check(home.includes("Entries tagged Historical describe past work, relationships and entities"), "timeline explains the Historical tag");
 
 // Why JASADA?
 check(/<h2[^>]*>Why JASADA\?<\/h2>/.test(homeHtml), "section is titled Why JASADA?");

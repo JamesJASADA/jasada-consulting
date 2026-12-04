@@ -51,7 +51,7 @@ experience (established 1983) rather than template components.
 - The lead (first two original sentences) is always visible and is not repeated
   when the history is expanded. The expandable narrative continues from it.
 - Timeline items use short captions, not the original sentences.
-- Past relationships and entities carry a visible **Historical** tag (and a
+- Past relationships and entities (IBM-era work, JASADA, Inc., and the 2012 entities) carry a visible **Historical** tag (and a
   hollow grey marker) and a note under the timeline. The narrative states
   that the IBM relationships "are part of JASADA, Inc.'s history and do not
   represent current IBM authorizations."
@@ -76,10 +76,10 @@ utility classes (homepage and footer now use explicit spacing).
   New Mexico Secretary of State, so the existing notice ("registered trademark
   recorded with the State of New Mexico Secretary of State (1989)") and the
   history wording ("originally registered ... in February 1989") are both accurate. No change.
-- "JASADA Trucking, Inc." was a link on the original site. Its target is
-  unknown, so it is plain text.
-- Whether JASADA Trucking, Inc. and JASADA Venture Capital, LLC are active is
-  not stated in the source, so they are presented as part of the 2012 renewed direction only.
+- Resolved: the owner confirmed JASADA Trucking, Inc. was sold and JASADA Venture
+  Capital, LLC was shut down, and that neither has a website. Both are now stated
+  as past, the 2012 milestone is tagged Historical, and neither is linked. No dates
+  were given, so none are shown.
 
 ## Verification
 
