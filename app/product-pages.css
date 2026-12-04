@@ -1,45 +1,12 @@
 /*
- * Styles added with the Youth Sports Site introduction: shared footer links,
- * the homepage expertise list, product pages, long-form policy text, and the
- * static SMS opt-in demonstration mockups. Existing corporate styles live in
- * globals.css and are unchanged.
+ * Styles for the Youth Sports Site pages: product layout, long-form policy
+ * text and the static SMS opt-in demonstration mockups. Site-wide styles
+ * (header, footer, brand) live in globals.css; the homepage lives in home.css.
  */
 
 /* Keep in-page anchor targets clear of the fixed header. */
 section[id] {
   scroll-margin-top: 4rem;
-}
-
-/* ——— Expertise list (home) ——— */
-.expertise-list {
-  margin: 0;
-  padding-left: 1.25rem;
-  list-style: disc;
-}
-
-.expertise-list li {
-  margin-bottom: var(--cds-spacing-02, 0.25rem);
-}
-
-/* ——— Footer: Youth Sports Site links ——— */
-.site-footer__links-title {
-  margin: 0 0 var(--cds-spacing-03, 0.5rem);
-  color: var(--cds-text-secondary, #525252);
-}
-
-.site-footer__links-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--cds-spacing-03, 0.5rem) var(--cds-spacing-06, 1.5rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Spacing here is explicit because the Carbon spacing utility classes used
-   elsewhere (cds--margin-*, cds--padding-*) are not defined in this build. */
-.site-footer__links {
-  margin-top: var(--cds-spacing-06, 1.5rem);
 }
 
 /* ——— Product pages ——— */

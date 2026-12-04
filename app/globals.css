@@ -1,8 +1,20 @@
-/* Carbon tokens + JASADA brand accents */
+/* Carbon tokens + JASADA brand */
 :root {
+  /* Brand gold (emblem) */
   --jasada-accent: #c9a227;
+  --jasada-accent-bright: #dcb93c;
   --jasada-accent-deep: #9a7619;
   --jasada-accent-soft: rgba(201, 162, 39, 0.45);
+  /* Gold used for text on light backgrounds (7.2:1 on paper) */
+  --jasada-gold-text: #705209;
+  /* Supporting neutrals */
+  --jasada-ink: #14181d;
+  --jasada-ink-soft: #1d232a;
+  --jasada-paper: #f7f4ec;
+  --jasada-line: #e1dbc9;
+  --jasada-muted: #4a5159;
+  --jasada-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
 }
 
 html {
@@ -10,11 +22,35 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   min-height: 100%;
 }
 
-/* ——— Header (g100): inverse bar so emblem white mat blends ——— */
+/* Shared page container (homepage, footer) */
+.jh-container {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+/* Carbon's content wrapper pads 2rem; the homepage uses full-width bands. */
+.site-content--flush {
+  padding: 0;
+}
+
+/* ——— Header (g100): black bar so the emblem's black mat blends ——— */
+.site-shell-header {
+  background-color: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .site-shell-header .site-header-lockup {
   display: inline-flex;
   align-items: center;
@@ -26,9 +62,36 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* White areas in the raster emblem blend into the dark header instead of a white tile */
-.site-shell-header .brand-logo--header {
-  mix-blend-mode: multiply;
+.site-header-cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  height: 2rem;
+  margin-inline-end: 1rem;
+  padding: 0 1rem;
+  background: var(--jasada-accent);
+  color: var(--jasada-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header-cta:hover {
+  background: var(--jasada-accent-bright);
+}
+
+.site-header-cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 359px) {
+  .site-header-cta {
+    margin-inline-end: 0.5rem;
+    padding: 0 0.625rem;
+  }
 }
 
 .brand-logo {
@@ -43,9 +106,8 @@ body {
 }
 
 .brand-logo--hero {
-  width: min(88vw, 360px);
+  width: min(100%, 24rem);
   height: auto;
-  max-height: 360px;
 }
 
 .brand-logo--footer {
@@ -53,141 +115,103 @@ body {
   height: 52px;
 }
 
-.brand-logo--watermark {
-  width: 220px;
-  height: 220px;
-  opacity: 0.85;
-}
-
-/* ——— Hero: flat black to match emblem JPEG background (#000) ——— */
-.hero-band {
-  position: relative;
-  overflow: hidden;
-  background-color: #000000;
-}
-
-.hero-band__inner {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-band__eyebrow {
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.hero-band__tagline {
-  max-width: 34rem;
-  opacity: 0.92;
-}
-
-.hero-band__emblem-column {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: var(--cds-spacing-06, 1.5rem);
-}
-
-@media (min-width: 1056px) {
-  .hero-band__emblem-column {
-    margin-top: 0;
-    justify-content: flex-end;
-  }
-}
-
-/* Logo only — no decorative ring (previous version used a circular halo + gold edge). */
-.hero-band__emblem-ring {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ——— Section titles ——— */
-.page-section-title {
-  letter-spacing: -0.02em;
-}
-
-.page-section-title::after {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 3px;
-  margin-top: var(--cds-spacing-04, 0.75rem);
-  border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--jasada-accent),
-    var(--jasada-accent-deep)
-  );
-}
-
-.welcome-panel {
-  border-left: 4px solid var(--jasada-accent);
-  box-shadow: 0 4px 24px rgba(22, 22, 22, 0.06);
-}
-
-.expertise-panel {
-  border-left: 3px dashed var(--jasada-accent-soft);
-  background: rgba(244, 244, 244, 0.85);
-}
-
-.page-section-lead {
-  font-size: 1.125rem;
-  line-height: 1.5;
-  color: var(--cds-text-secondary, #525252);
-}
-
-/* ——— Contact ——— */
-.contact-section {
-  position: relative;
-}
-
-.contact-panel {
-  position: relative;
-  padding-right: 0;
-}
-
-.contact-panel__watermark {
-  position: absolute;
-  right: -1.5rem;
-  bottom: -2rem;
-  opacity: 0.09;
-  pointer-events: none;
-  z-index: 0;
-}
-
-@media (max-width: 671px) {
-  .contact-panel__watermark {
-    right: 50%;
-    transform: translateX(50%);
-    bottom: -1rem;
-  }
-}
-
-.contact-panel__tile {
-  position: relative;
-  z-index: 1;
-  border-top: 3px solid var(--jasada-accent);
+.brand-logo--gold {
+  width: 100%;
+  height: auto;
+  /* The asset has an opaque white matte; multiply lets the section background show through. */
+  mix-blend-mode: multiply;
 }
 
 /* ——— Footer ——— */
 .site-footer {
-  border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
-  background: var(--cds-layer-01, #f4f4f4);
+  background: #000000;
+  color: #c6cbd1;
+  border-top: 3px solid var(--jasada-accent);
+  padding-block: 3rem 2rem;
 }
 
-.site-footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--cds-spacing-05, 1rem);
+.site-footer__grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
 }
 
-.site-footer__text {
+@media (min-width: 672px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1056px) {
+  .site-footer__grid {
+    grid-template-columns: 1.3fr 1fr 1.2fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.site-footer__lockup {
   display: flex;
-  flex-direction: column;
-  gap: var(--cds-spacing-03, 0.5rem);
-  max-width: 42rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-footer__name {
+  color: #ffffff;
+  font-family: var(--jasada-serif);
+  font-size: 1.375rem;
+  letter-spacing: 0.01em;
+}
+
+.site-footer__tagline {
+  margin: 0.75rem 0 0;
+  max-width: 18rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.site-footer__title {
+  margin: 0 0 0.75rem;
+  color: var(--jasada-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-footer__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  display: inline-block;
+  padding-block: 0.1875rem;
+  color: #e4e7ea;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.site-footer__legal {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #a3aab2;
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 
 .site-footer__copy,
@@ -196,32 +220,5 @@ body {
 }
 
 .site-footer__tm {
-  opacity: 0.9;
-}
-
-/* Hero emblem + trademark caption */
-.hero-band__figure {
-  margin: 0;
-  max-width: min(100%, 24rem);
-}
-
-.hero-band__emblem-caption {
-  max-width: 22rem;
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.4;
-  opacity: 0.85;
-}
-
-@media (min-width: 1056px) {
-  .hero-band__figure {
-    margin-left: auto;
-  }
-
-  .hero-band__emblem-caption {
-    text-align: right;
-    margin-right: 0;
-    margin-left: auto;
-  }
+  margin-top: 0.25rem;
 }

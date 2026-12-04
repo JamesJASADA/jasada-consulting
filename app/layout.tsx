@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@carbon/styles/css/styles.css";
 import "./globals.css";
+import "./home.css";
 import "./product-pages.css";
 import { CarbonProviders } from "@/components/CarbonProviders";
 import { SITE } from "@/lib/site";

@@ -8,7 +8,7 @@ const dimensions = {
   header: { width: 40, height: 40, className: "brand-logo--header" },
   hero: { width: 384, height: 240, className: "brand-logo--hero" },
   footer: { width: 52, height: 52, className: "brand-logo--footer" },
-  watermark: { width: 220, height: 220, className: "brand-logo--watermark" },
+  gold: { width: 360, height: 360, className: "brand-logo--gold" },
 } as const;
 
 type Variant = keyof typeof dimensions;
@@ -40,7 +40,7 @@ export function BrandLogo({
   // Skip optimizer: Turbopack dev can return null from the pipeline for this JPEG.
   return (
     <Image
-      src={SITE.emblemPath}
+      src={variant === "gold" ? SITE.goldEmblemPath : SITE.emblemPath}
       alt={alt}
       title={resolvedTitle}
       width={d.width}
@@ -51,9 +51,7 @@ export function BrandLogo({
       sizes={
         variant === "hero"
           ? "(max-width: 672px) 70vw, 360px"
-          : variant === "watermark"
-            ? "220px"
-            : `${d.width}px`
+          : `${d.width}px`
       }
       className={`brand-logo ${d.className}`}
     />
