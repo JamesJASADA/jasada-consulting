@@ -16,7 +16,7 @@ import { YSS } from "@/lib/youth-sports-site";
 /* ——— Hero ——— */
 
 export const HERO = {
-  eyebrow: "Established 1983",
+  eyebrow: "JASADA · Established 1983",
   heading: "Experience. Innovation. Delivering value.",
   lead: "JASADA, LLC has paired business consulting with practical technology since 1983. Helping you design success!",
   facts: [
@@ -71,28 +71,28 @@ export const HISTORY_LEAD =
 
 /** The rest of the narrative, shown on expand; it continues from HISTORY_LEAD. */
 export const HISTORY_CONTINUED: readonly string[] = [
+  "The JASADA trade name was first used on September 2, 1983, and was registered with the Arizona Secretary of State on September 20, 1983. The Arizona Certificate of Trade Name was issued on September 23, 1983, under trade name registration number 49709. This is a historical record of the 1983 Arizona trade name registration.",
   "Ventures have included wholesaling, software with a Jeopardy controller for Desert Shadows Elementary School in Arizona, inventory control for Hazelwood Enterprises in New Mexico, and, in January 1989, JASADA, Inc. was created to become an IBM Application Specialist Firm with its first customer being Futures for Children.",
   "Historically, as an IBM Application Specialist Firm, JASADA, Inc. did work for the New Mexico Horse Racing Commission. This package was sold to Washington State's Horse Racing Commission. JASADA, Inc. became an IBM Authorized Marketing Assistant with the contract and sale to Washington State. These IBM relationships are part of JASADA, Inc.'s history and do not represent current IBM authorizations.",
-  "The JASADA logo represents a diversified approach with unified operating entities. JASADA Trucking, Inc. was the first member of the 2012 renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC. JASADA Trucking, Inc. was later sold, and JASADA Venture Capital, LLC was later shut down. The JASADA emblem was originally registered with the State of New Mexico's Secretary of State in February 1989.",
+  "The JASADA logo represents a diversified approach with unified operating entities. The emblem consists of five three-dimensional figures. JASADA Trucking, Inc. was the first member of the 2012 renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC. JASADA Trucking, Inc. was later sold, and JASADA Venture Capital, LLC was later shut down. The JASADA emblem was originally registered with the State of New Mexico's Secretary of State in February 1989. This New Mexico emblem registration is separate from the 1983 Arizona trade name registration.",
 ];
 
 export type TimelineEntry = {
   when: string;
   title: string;
   text: string;
-  /** Marks a past business relationship or entity (shown with a "Historical" tag). */
-  historical?: boolean;
 };
 
 /**
- * Milestones. Entries without a stated year use a descriptive label instead of
- * a date, because the original history does not give one.
+ * Milestones, written in the past tense. Entries without a stated year use a
+ * descriptive label instead of a date, because the original history does not
+ * give one. Registrations are stated as historical records only.
  */
 export const TIMELINE: readonly TimelineEntry[] = [
   {
     when: "1983",
     title: "JASADA is founded",
-    text: "James A. Sanders and Diversified Associates, the original JASADA partnership, is established.",
+    text: "James A. Sanders and Diversified Associates, the original JASADA partnership, was established. The JASADA trade name was first used on September 2, 1983, registered with the Arizona Secretary of State on September 20, 1983, and documented by a Certificate of Trade Name issued on September 23, 1983 (registration number 49709).",
   },
   {
     when: "Early ventures",
@@ -102,25 +102,22 @@ export const TIMELINE: readonly TimelineEntry[] = [
   {
     when: "January 1989",
     title: "JASADA, Inc. is created",
-    text: "Created to become an IBM Application Specialist Firm. Its first customer is Futures for Children.",
-    historical: true,
+    text: "JASADA, Inc. was created to become an IBM Application Specialist Firm. Its first customer was Futures for Children.",
   },
   {
     when: "February 1989",
     title: "Emblem registered",
-    text: "The JASADA emblem, which represents a diversified approach with unified operating entities, is registered with the State of New Mexico's Secretary of State.",
+    text: "The JASADA emblem, which consists of five three-dimensional figures and represents a diversified approach with unified operating entities, was registered with the State of New Mexico's Secretary of State. This is separate from the 1983 Arizona trade name registration.",
   },
   {
     when: "IBM-era projects",
     title: "Racing commission work",
-    text: "JASADA, Inc. does work for the New Mexico Horse Racing Commission. The package is sold to Washington State's Horse Racing Commission, and JASADA, Inc. becomes an IBM Authorized Marketing Assistant.",
-    historical: true,
+    text: "JASADA, Inc. did work for the New Mexico Horse Racing Commission. The package was sold to Washington State's Horse Racing Commission, and JASADA, Inc. became an IBM Authorized Marketing Assistant.",
   },
   {
     when: "2012",
     title: "A renewed direction",
     text: "JASADA Trucking, Inc. was the first member of the renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC. JASADA Trucking, Inc. was later sold, and JASADA Venture Capital, LLC was later shut down.",
-    historical: true,
   },
   {
     when: "Today",
@@ -130,7 +127,7 @@ export const TIMELINE: readonly TimelineEntry[] = [
 ];
 
 export const TIMELINE_NOTE =
-  "Entries tagged Historical describe past work, relationships and entities. They are not current IBM authorizations or current operations.";
+  "The registrations and business relationships described above are historical records. Historical IBM relationships do not represent current IBM authorizations.";
 
 /* ——— Why JASADA? ——— */
 

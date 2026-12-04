@@ -251,7 +251,7 @@ check(
 // Timeline
 const timelineItems = homeHtml.match(/class="jh-timeline__item[ "]/g) ?? [];
 check(timelineItems.length === 7, `timeline has 7 milestones (${timelineItems.length})`);
-check((homeHtml.match(/class="jh-tag">Historical</g) ?? []).length === 3, "IBM-era and 2012 milestones are tagged Historical");
+check(!/jh-tag|>Historical</.test(homeHtml), "timeline has no Historical badges");
 check(occurrences("was later sold") === 2 && occurrences("was later shut down") === 2, "sale of JASADA Trucking and closure of Venture Capital are stated (timeline and narrative)");
 for (const phrase of ["1983", "January 1989", "February 1989", "2012", "Today"]) {
   check(
@@ -259,7 +259,34 @@ for (const phrase of ["1983", "January 1989", "February 1989", "2012", "Today"])
     `timeline includes the ${phrase} milestone`,
   );
 }
-check(home.includes("Entries tagged Historical describe past work, relationships and entities"), "timeline explains the Historical tag");
+check(home.includes("Historical IBM relationships do not represent current IBM authorizations"), "timeline note states IBM relationships are not current authorizations");
+
+// Arizona trade name (1983) and New Mexico emblem (1989) registrations
+for (const phrase of [
+  "The JASADA trade name was first used on September 2, 1983, and was registered with the Arizona Secretary of State on September 20, 1983",
+  "The Arizona Certificate of Trade Name was issued on September 23, 1983, under trade name registration number 49709",
+  "This is a historical record of the 1983 Arizona trade name registration",
+  "The emblem consists of five three-dimensional figures",
+  "This New Mexico emblem registration is separate from the 1983 Arizona trade name registration",
+]) {
+  check(home.includes(phrase), `narrative states: "${phrase.slice(0, 70)}..."`);
+}
+const timeline1983 = homeHtml.match(/<li class="jh-timeline__item">\s*<p class="jh-timeline__when"><span>1983<\/span>[\s\S]*?<\/li>/);
+const t83 = timeline1983 ? visibleText(timeline1983[0]) : "";
+for (const fact of ["September 2, 1983", "September 20, 1983", "September 23, 1983", "49709", "Arizona Secretary of State"]) {
+  check(t83.includes(fact), `1983 milestone includes "${fact}"`);
+}
+check(/five three-dimensional figures/.test(visibleText(homeHtml.match(/<p class="jh-timeline__when"><span>February 1989<\/span>[\s\S]*?<\/li>/)?.[0] ?? "")), "February 1989 milestone describes the five three-dimensional figures");
+check(occurrences("49709") === 2, "registration number appears in the timeline and the narrative only");
+check(
+  !/(is|remains|currently) (an? )?(active|valid|current)[^.]*registration|registration[^.]*(remains|is still|currently) (active|valid|in effect)|registered trademark/i.test(home),
+  "no wording implies either registration is current or active",
+);
+
+// Presentation refinements
+check(/JASADA · Established 1983/.test(home), 'hero eyebrow reads "JASADA · Established 1983"');
+check(/Copyright © 1983–2026 JASADA, LLC — All rights reserved\./.test(home), "copyright reads 1983–2026 JASADA, LLC");
+check(/JASADA, LLC/.test(home), "JASADA, LLC is still identified as the operating company");
 
 // Why JASADA?
 check(/<h2[^>]*>Why JASADA\?<\/h2>/.test(homeHtml), "section is titled Why JASADA?");

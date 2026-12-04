@@ -45,7 +45,7 @@ function Hero() {
         <div className="jh-hero__grid">
           <div className="jh-hero__copy">
             <p className="jh-eyebrow jh-eyebrow--gold">
-              {SITE.title.trim()} · {HERO.eyebrow}
+              {HERO.eyebrow}
             </p>
             <h1 id="hero-heading" className="jh-hero__title">
               {HERO.heading}
@@ -204,19 +204,9 @@ function History() {
         <div className="jh-history__timeline">
           <ol className="jh-timeline">
             {TIMELINE.map((entry) => (
-              <li
-                key={entry.when}
-                className={
-                  entry.historical
-                    ? "jh-timeline__item jh-timeline__item--historical"
-                    : "jh-timeline__item"
-                }
-              >
+              <li key={entry.when} className="jh-timeline__item">
                 <p className="jh-timeline__when">
                   <span>{entry.when}</span>
-                  {entry.historical ? (
-                    <span className="jh-tag">Historical</span>
-                  ) : null}
                 </p>
                 <h3 className="jh-timeline__title">{entry.title}</h3>
                 <p className="jh-timeline__text">{entry.text}</p>

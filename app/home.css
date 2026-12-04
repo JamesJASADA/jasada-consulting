@@ -449,11 +449,6 @@
   background: var(--jasada-paper);
 }
 
-/* Past relationships: hollow grey marker plus a visible "Historical" tag. */
-.jh-timeline__item--historical::before {
-  border-color: #7b838c;
-}
-
 .jh-timeline__item:last-child::before {
   background: var(--jasada-accent);
 }
@@ -469,15 +464,6 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.jh-tag {
-  padding: 0.0625rem 0.5rem;
-  border: 1px solid #5d646c;
-  border-radius: 999px;
-  color: #3d444b;
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
 }
 
 .jh-timeline__title {

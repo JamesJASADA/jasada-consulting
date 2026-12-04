@@ -55,7 +55,7 @@ export function SiteFooter() {
 
         <div className="site-footer__legal">
           <p className="site-footer__copy">
-            Copyright © 1983, 2026 JASADA, LLC — All rights reserved.
+            Copyright © 1983–2026 JASADA, LLC — All rights reserved.
           </p>
           <p className="site-footer__tm">{EMBLEM_TRADEMARK_NOTICE}</p>
         </div>

@@ -13,14 +13,14 @@ export const SITE = {
     process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@jasada.com",
 } as const;
 
-/** Emblem registration (New Mexico Secretary of State, Feb. 1989), per company history. */
+/** Emblem registration (New Mexico Secretary of State, February 1989), stated as a historical fact. */
 export const EMBLEM_TRADEMARK_NOTICE =
-  "The JASADA emblem is a registered trademark recorded with the State of New Mexico Secretary of State (1989).";
+  "The JASADA emblem was registered with the State of New Mexico Secretary of State in February 1989.";
 
 /** Screen reader / focal-image description including TM notice. */
 export const EMBLEM_IMAGE_ALT =
-  "JASADA emblem: registered trademark with the State of New Mexico Secretary of State (1989).";
+  "JASADA emblem, registered with the State of New Mexico Secretary of State in February 1989.";
 
 /** Native tooltip on header/footer emblem marks (hover). */
 export const EMBLEM_TITLE_TOOLTIP =
-  "Registered trademark — State of New Mexico Secretary of State (1989).";
+  "Registered with the State of New Mexico Secretary of State, February 1989.";
