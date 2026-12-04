@@ -4,16 +4,16 @@ import "./globals.css";
 import "./home.css";
 import "./product-pages.css";
 import { CarbonProviders } from "@/components/CarbonProviders";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "JASADA, LLC | Experienced Consulting",
-    template: "%s | JASADA, LLC",
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Helping you design success. Experienced consulting from JASADA, LLC.",
+  description: HOME_DESCRIPTION,
 };
 
 export default function RootLayout({

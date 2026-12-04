@@ -49,6 +49,9 @@ function visibleText(html) {
     .trim();
 }
 
+/** Absolute public URL of a route. Next.js omits the trailing slash on the homepage. */
+const urlFor = (path) => (path === "/" ? "https://jasada.com" : `https://jasada.com${path}`);
+
 const pages = {};
 
 console.log(`Verifying ${BASE}\n\n[1] Routes`);
@@ -64,12 +67,10 @@ for (const path of ALL_PAGES) {
   check(/<title>[^<]+<\/title>/.test(html), `${path} has a <title>`);
   check((html.match(/<h1[\s>]/g) ?? []).length === 1, `${path} has exactly one <h1>`);
   check(/<meta name="description"/.test(html), `${path} has a meta description`);
-  if (path !== "/") {
-    check(
-      html.includes(`rel="canonical" href="https://jasada.com${path}"`),
-      `${path} has the expected canonical URL`,
-    );
-  }
+  check(
+    html.includes(`rel="canonical" href="${urlFor(path)}"`),
+    `${path} has the expected canonical URL`,
+  );
 }
 
 console.log("\n[3] Links");
@@ -324,8 +325,188 @@ console.log("\n[7] robots.txt and sitemap.xml");
 check(/Allow: \//.test(pages["/robots.txt"]), "robots.txt allows crawling");
 check(/Sitemap: https:\/\/jasada\.com\/sitemap\.xml/.test(pages["/robots.txt"]), "robots.txt references the sitemap");
 for (const path of ALL_PAGES) {
-  const loc = `<loc>https://jasada.com${path === "/" ? "" : path}</loc>`;
+  const loc = `<loc>${urlFor(path)}</loc>`;
   check(pages["/sitemap.xml"].includes(loc), `sitemap lists ${path}`);
+}
+
+console.log("\n[8] Technical SEO (J02)");
+const decode = (v) => v.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+const metaContent = (html, attr, name) =>
+  decode(
+    html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`))?.[1] ?? "",
+  );
+const titleOf = (html) => decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
+const note = (m) => console.log(`  NOTE  ${m}`);
+
+const EXPECTED = {
+  "/": {
+    title: "JASADA, LLC | Business Consulting and Technology Since 1983",
+    description:
+      "JASADA, LLC provides business consulting and technology guidance, working with selected partners and clients since 1983. Home of the Youth Sports Site platform.",
+  },
+  "/youth-sports-site": {
+    title: "Youth Sports Site | Youth Sports Management Software",
+    description:
+      "A JASADA platform designed to help independent youth sports organizations manage websites, teams, rosters, schedules, documents and member communications.",
+  },
+  // Unchanged policy and support titles and descriptions (Twilio registration references these pages).
+  "/youth-sports-site/privacy": {
+    title: "Youth Sports Site Privacy Policy | JASADA, LLC",
+    description:
+      "How JASADA, LLC handles information as the operator of the Youth Sports Site platform, including account, member, email and SMS information.",
+  },
+  "/youth-sports-site/terms": {
+    title: "Youth Sports Site Terms of Service | JASADA, LLC",
+    description:
+      "Terms for using the Youth Sports Site platform operated by JASADA, LLC, including the responsibilities of participating organizations and authorized users.",
+  },
+  "/youth-sports-site/sms-terms": {
+    title: "Youth Sports Site SMS Terms | JASADA, LLC",
+    description:
+      "Terms for the Youth Sports Site text messaging program: informational and operational messages, voluntary consent, message frequency and rates, STOP and HELP.",
+  },
+  "/youth-sports-site/sms-opt-in": {
+    title: "Youth Sports Site SMS Opt-In Demonstration | JASADA, LLC",
+    description:
+      "A walkthrough of the intended Youth Sports Site SMS consent workflow, using fictional information. This page does not collect any information.",
+  },
+  "/youth-sports-site/support": {
+    title: "Youth Sports Site Support | JASADA, LLC",
+    description:
+      "How to contact JASADA, LLC for Youth Sports Site product support, privacy questions, data deletion requests and text message help.",
+  },
+};
+
+for (const path of ALL_PAGES) {
+  const html = pages[path];
+  const title = titleOf(html);
+  const desc = metaContent(html, "name", "description");
+  check(title === EXPECTED[path].title, `${path} title is "${EXPECTED[path].title}"`);
+  check(desc === EXPECTED[path].description, `${path} meta description is the approved text`);
+  if (title.length > 70) note(`${path} title is ${title.length} characters (editorial target about 60-70)`);
+  if (desc.length > 165) note(`${path} description is ${desc.length} characters (editorial target about 150-160)`);
+}
+const titles = ALL_PAGES.map((p) => titleOf(pages[p]));
+check(new Set(titles).size === titles.length, "all page titles are unique");
+check(
+  !/Experienced Consulting/.test(titleOf(pages["/"]) + metaContent(pages["/"], "name", "description")),
+  'homepage title and description no longer use "Experienced Consulting"',
+);
+check(/<h1[^>]*>Experience\. Innovation\. Delivering value\.<\/h1>/.test(pages["/"]), "homepage H1 is the approved tagline");
+
+// Open Graph and Twitter
+const imageChecks = new Set();
+for (const path of ALL_PAGES) {
+  const html = pages[path];
+  const canonicalUrl = urlFor(path);
+  check(metaContent(html, "property", "og:title") === EXPECTED[path].title, `${path} og:title matches the title`);
+  check(metaContent(html, "property", "og:description") === EXPECTED[path].description, `${path} og:description matches the description`);
+  check(metaContent(html, "property", "og:url") === canonicalUrl, `${path} og:url equals the canonical URL`);
+  check(metaContent(html, "property", "og:type") === "website", `${path} og:type is website`);
+  check(metaContent(html, "property", "og:site_name") === "JASADA, LLC", `${path} og:site_name is JASADA, LLC`);
+  check(metaContent(html, "property", "og:locale") === "en_US", `${path} og:locale is en_US`);
+  const ogImage = metaContent(html, "property", "og:image");
+  check(/^https:\/\/jasada\.com\/opengraph-image(\.[a-z0-9]+)?(\?.*)?$/.test(ogImage), `${path} has an absolute og:image on jasada.com`);
+  check(metaContent(html, "property", "og:image:width") === "1200" && metaContent(html, "property", "og:image:height") === "630", `${path} og:image is declared 1200x630`);
+  check(metaContent(html, "name", "twitter:card") === "summary_large_image", `${path} twitter:card is summary_large_image`);
+  check(metaContent(html, "name", "twitter:title") === EXPECTED[path].title, `${path} twitter:title matches the title`);
+  check(metaContent(html, "name", "twitter:description") === EXPECTED[path].description, `${path} twitter:description matches the description`);
+  const twImage = metaContent(html, "name", "twitter:image");
+  check(/^https:\/\/jasada\.com\/twitter-image(\.[a-z0-9]+)?(\?.*)?$/.test(twImage), `${path} has an absolute twitter:image on jasada.com`);
+  for (const img of [ogImage, twImage]) imageChecks.add(img);
+}
+for (const img of imageChecks) {
+  const u = new URL(img);
+  const res = await fetch(`${BASE}${u.pathname}${u.search}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  const isPng = buf.subarray(0, 8).toString("hex") === "89504e470d0a1a0a";
+  const w = buf.readUInt32BE(16);
+  const h = buf.readUInt32BE(20);
+  check(res.status === 200 && /image\/png/.test(res.headers.get("content-type") ?? "") && isPng && w === 1200 && h === 630, `${u.pathname} returns a 1200x630 PNG (${res.status}, ${w}x${h})`);
+}
+
+// Structured data
+const jsonLdBlocks = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const FORBIDDEN_KEYS = ["telephone", "address", "aggregateRating", "review", "offers", "price", "priceCurrency", "sameAs", "foundingDate", "taxID", "vatID", "isicV4", "applicationCategory", "operatingSystem"];
+const keysDeep = (o, acc = new Set()) => {
+  if (Array.isArray(o)) o.forEach((v) => keysDeep(v, acc));
+  else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { acc.add(k); keysDeep(v, acc); }
+  return acc;
+};
+const homeLd = jsonLdBlocks(pages["/"]);
+check(homeLd.length === 1 && homeLd[0]["@type"] === "Organization", "homepage has exactly one JSON-LD block, an Organization");
+const org = homeLd[0] ?? {};
+check(org.name === "JASADA, LLC" && org.url === "https://jasada.com", "Organization names JASADA, LLC with url https://jasada.com");
+check(org.email === CONTACT && org.contactPoint?.email === CONTACT, `Organization contact is only ${CONTACT}`);
+check(/^https:\/\/jasada\.com\/[^"]+\.png$/.test(org.logo ?? ""), "Organization logo is an absolute image URL on jasada.com");
+check(org.description === "Business consulting and technology guidance for selected partners and clients.", "Organization description matches the visible Today milestone");
+for (const path of ALL_PAGES) {
+  const blocks = jsonLdBlocks(pages[path]);
+  const keys = keysDeep(blocks);
+  const bad = FORBIDDEN_KEYS.filter((k) => keys.has(k));
+  check(bad.length === 0, `${path} structured data has no unsupported properties${bad.length ? ` (found ${bad.join(", ")})` : ""}`);
+  const types = blocks.map((b) => b["@type"]);
+  check(!types.some((t) => ["SoftwareApplication", "Product", "WebApplication", "Review", "FAQPage"].includes(t)), `${path} has no deferred or unsupported schema types`);
+  const raw = JSON.stringify(blocks);
+  check(!/knockout|\bein\b|\d{3}-\d{3}-\d{4}/i.test(raw), `${path} structured data has no organization names, EIN or phone numbers`);
+}
+for (const path of PRODUCT_ROUTES) {
+  const blocks = jsonLdBlocks(pages[path]);
+  const crumbs = blocks.filter((b) => b["@type"] === "BreadcrumbList");
+  check(blocks.length === 1 && crumbs.length === 1, `${path} has exactly one JSON-LD block, a BreadcrumbList`);
+  const items = crumbs[0]?.itemListElement ?? [];
+  const names = items.map((i) => i.name);
+  const visible = (pages[path].match(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*?<\/nav>/)?.[0] ?? "");
+  const visibleNames = [...visible.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map((m) => decode(m[1]));
+  check(items.length === (path === "/youth-sports-site" ? 2 : 3), `${path} breadcrumb has the expected number of items`);
+  check(items.every((it, i) => it.position === i + 1), `${path} breadcrumb positions are sequential`);
+  check(visibleNames.length === names.length && visibleNames.every((n, i) => n === names[i]), `${path} breadcrumb data matches the visible breadcrumb (${names.join(" > ")})`);
+  check(items[items.length - 1]?.item === urlFor(path), `${path} last breadcrumb item is the page URL`);
+}
+
+// Heading consistency: no heading text repeated across levels on a page
+for (const path of ALL_PAGES) {
+  const heads = [...pages[path].matchAll(/<h([1-4])[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => ({ level: m[1], text: visibleText(m[2]) }));
+  const seen = new Map();
+  const dupes = [];
+  for (const h of heads) {
+    const key = h.text.toLowerCase();
+    if (seen.has(key)) dupes.push(h.text);
+    seen.set(key, h.level);
+  }
+  check(dupes.length === 0, `${path} has no repeated heading text${dupes.length ? ` (${dupes.join("; ")})` : ""}`);
+}
+
+// Sitemap lastmod: only where the site shows a reliable date
+const sm = pages["/sitemap.xml"];
+const entries = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+const lastmods = Object.fromEntries(entries.map((e) => [e.match(/<loc>([^<]*)<\/loc>/)[1], e.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1] ?? null]));
+const DATED = ["/youth-sports-site/privacy", "/youth-sports-site/terms", "/youth-sports-site/sms-terms"];
+for (const path of ALL_PAGES) {
+  const lm = lastmods[urlFor(path)];
+  if (DATED.includes(path)) {
+    check(lm !== null && lm.startsWith("2026-12-03"), `sitemap lastmod for ${path} is 2026-12-03 (matches "Last updated")`);
+  } else {
+    check(lm === null, `sitemap has no lastmod for ${path} (no reliable date)`);
+  }
+}
+for (const path of DATED) {
+  check(text(path).includes("Last updated: December 3, 2026"), `${path} still shows "Last updated: December 3, 2026"`);
+}
+
+// Domain redirect (production only): CHECK_WWW=1 BASE_URL=https://jasada.com
+if (process.env.CHECK_WWW === "1") {
+  console.log("\n[9] www to apex redirect");
+  for (const path of ["/", "/youth-sports-site/sms-opt-in", "/youth-sports-site/privacy?ref=seo&x=1"]) {
+    const res = await fetch(`https://www.jasada.com${path}`, { redirect: "manual" });
+    check(res.status === 308, `https://www.jasada.com${path} returns 308 (got ${res.status})`);
+    check(res.headers.get("location") === `https://jasada.com${path}`, `redirect target preserves path and query: ${res.headers.get("location")}`);
+  }
+  const apex = await fetch("https://jasada.com/", { redirect: "manual" });
+  check(apex.status === 200, "https://jasada.com/ still returns 200 (no redirect loop)");
+  const http = await fetch("http://www.jasada.com/youth-sports-site", { redirect: "manual" });
+  check([301, 308].includes(http.status), `http://www.jasada.com redirects (${http.status} to ${http.headers.get("location")})`);
 }
 
 console.log(`\n${failures === 0 ? "ALL CHECKS PASSED" : `${failures} CHECK(S) FAILED`}`);

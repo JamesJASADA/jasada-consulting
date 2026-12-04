@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { Link } from "@carbon/react";
 import { ContactEmailLink } from "@/components/ProductBits";
 import { ProductPage } from "@/components/ProductPage";
+import { pageMetadata } from "@/lib/seo";
 import { YSS, YSS_PATHS } from "@/lib/youth-sports-site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Youth Sports Site Terms of Service",
   description:
     "Terms for using the Youth Sports Site platform operated by JASADA, LLC, including the responsibilities of participating organizations and authorized users.",
-  alternates: { canonical: YSS_PATHS.terms },
-};
+  path: YSS_PATHS.terms,
+});
 
 export default function TermsPage() {
   return (

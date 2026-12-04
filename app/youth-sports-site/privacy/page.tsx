@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import { Link } from "@carbon/react";
 import { Callout, ContactEmailLink } from "@/components/ProductBits";
 import { ProductPage } from "@/components/ProductPage";
+import { pageMetadata } from "@/lib/seo";
 import {
   SMS_NON_SHARING_CLAUSE,
   YSS,
   YSS_PATHS,
 } from "@/lib/youth-sports-site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Youth Sports Site Privacy Policy",
   description:
     "How JASADA, LLC handles information as the operator of the Youth Sports Site platform, including account, member, email and SMS information.",
-  alternates: { canonical: YSS_PATHS.privacy },
-};
+  path: YSS_PATHS.privacy,
+});
 
 export default function PrivacyPage() {
   return (
