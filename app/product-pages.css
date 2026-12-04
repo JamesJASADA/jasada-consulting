@@ -5,6 +5,16 @@
  * globals.css and are unchanged.
  */
 
+/* Quick History: paragraphs revealed on expand, spaced from the intro. */
+.history-more {
+  margin-top: 1rem;
+}
+
+/* Inline link inside body copy matches the surrounding text size. */
+.why-us-text a {
+  font-size: inherit;
+}
+
 /* Keep in-page anchor targets clear of the fixed header. */
 section[id] {
   scroll-margin-top: 4rem;

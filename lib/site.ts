@@ -25,20 +25,22 @@ export const EMBLEM_IMAGE_ALT =
 export const EMBLEM_TITLE_TOOLTIP =
   "Registered trademark — State of New Mexico Secretary of State (1989).";
 
-const HISTORY_P1 =
-  "James A. Sanders and Diversified Associates (JASADA) was started in 1983 with the goal to deliver value to our customers. The long term goal is to make any JASADA venture the measurement by which other businesses measure their competition. Ventures have included wholesaling, software with a Jeopardy controller for Desert Shadows Elementary School in Arizona, Inventory control for Hazelwood Enterprises in New Mexico, and in January 1989, JASADA, Inc. was created to become an IBM Application Specialist Firm with their first customer being Futures for Children.";
+/**
+ * Quick History copy, from the original JASADA corporate history. Spelling and
+ * punctuation are corrected; dates, names and facts are unchanged. The IBM
+ * relationships are historical and must not be presented as current
+ * authorizations.
+ */
 
-const HISTORY_P2 =
-  "As an IBM Application Specialist Firm, JASADA, Inc. did work for the New Mexico Horse Racing Commission. This package was sold to Washington State's Horse Racing Commission. JASADA, Inc. became an IBM Authorized Marketing Assistant with the contract and sale to Washington State.";
+/** Always visible. Not repeated when the section is expanded. */
+export const HISTORY_INTRO =
+  "James A. Sanders and Diversified Associates (JASADA) was started in 1983 with the goal to deliver value to our customers. The long-term goal is to make any JASADA venture the measurement by which other businesses measure their competition. Ventures have included wholesaling, software with a Jeopardy controller for Desert Shadows Elementary School in Arizona, inventory control for Hazelwood Enterprises in New Mexico, and, in January 1989, JASADA, Inc. was created to become an IBM Application Specialist Firm with its first customer being Futures for Children.";
 
-const HISTORY_P3 =
-  "The JASADA logo represents a diversified approach with unified operating entities. JASADA Trucking, Inc. was the first member of the 2012 renewed direction of the original JASADA partnership followed by JASADA Venture Capital, LLC. The JASADA emblem was originally registered with the State of New Mexico's Secretary of State in February, 1989.";
-
-/** Short preview shown before expanding (matches the original “show more” teaser style). */
-export const HISTORY_TEASER = `${HISTORY_P1.slice(0, 268).trim()}…`;
-
-/** Full history shown when expanded. */
-export const HISTORY_FULL: readonly string[] = [HISTORY_P1, HISTORY_P2, HISTORY_P3];
+/** Shown only after expanding; continues from HISTORY_INTRO. */
+export const HISTORY_MORE: readonly string[] = [
+  "Historically, as an IBM Application Specialist Firm, JASADA, Inc. did work for the New Mexico Horse Racing Commission. This package was sold to Washington State's Horse Racing Commission. JASADA, Inc. became an IBM Authorized Marketing Assistant with the contract and sale to Washington State. These IBM relationships are part of JASADA, Inc.'s history and do not represent current IBM authorizations.",
+  "The JASADA logo represents a diversified approach with unified operating entities. JASADA Trucking, Inc. was the first member of the 2012 renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC. The JASADA emblem was originally registered with the State of New Mexico's Secretary of State in February 1989.",
+];
 
 /**
  * "Our expertise" copy. Every statement is drawn from the company history above

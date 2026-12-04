@@ -7,12 +7,13 @@ import {
 } from "@carbon/react";
 
 type Props = {
-  teaser: string;
-  /** Full paragraphs shown when expanded (includes complete versions of teaser content). */
-  fullParagraphs: readonly string[];
+  /** Always-visible introduction. Not repeated in the expanded content. */
+  intro: string;
+  /** Additional paragraphs revealed on expand; they continue from the intro. */
+  moreParagraphs: readonly string[];
 };
 
-export function HistoryExpandable({ teaser, fullParagraphs }: Props) {
+export function HistoryExpandable({ intro, moreParagraphs }: Props) {
   return (
     <ExpandableTile
       tileCollapsedLabel="Show more"
@@ -21,13 +22,13 @@ export function HistoryExpandable({ teaser, fullParagraphs }: Props) {
       tileExpandedIconText="Collapse history"
     >
       <TileAboveTheFoldContent>
-        <p className="cds--type-body-01">{teaser}</p>
+        <p className="cds--type-body-01">{intro}</p>
       </TileAboveTheFoldContent>
       <TileBelowTheFoldContent>
-        {fullParagraphs.map((text, index) => (
+        {moreParagraphs.map((text, index) => (
           <p
             key={index}
-            className="cds--type-body-01 cds--margin-bottom-03"
+            className="cds--type-body-01 history-more"
           >
             {text}
           </p>

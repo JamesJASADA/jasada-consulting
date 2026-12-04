@@ -204,6 +204,36 @@ for (const path of ALL_PAGES) {
   );
 }
 
+console.log("\n[6b] Corporate history and Why Us? (homepage)");
+const home = text("/");
+const occurrences = (needle) => home.split(needle).length - 1;
+for (const phrase of [
+  "started in 1983",
+  "Jeopardy controller for Desert Shadows Elementary School in Arizona",
+  "inventory control for Hazelwood Enterprises in New Mexico",
+  "in January 1989, JASADA, Inc. was created to become an IBM Application Specialist Firm",
+  "first customer being Futures for Children",
+  "New Mexico Horse Racing Commission",
+  "Washington State's Horse Racing Commission",
+  "IBM Authorized Marketing Assistant",
+  "These IBM relationships are part of JASADA, Inc.'s history and do not represent current IBM authorizations",
+  "diversified approach with unified operating entities",
+  "JASADA Trucking, Inc. was the first member of the 2012 renewed direction",
+  "followed by JASADA Venture Capital, LLC",
+  "February 1989",
+  "Why Us?",
+  "contact us today",
+]) {
+  check(occurrences(phrase) === 1, `homepage includes "${phrase}" exactly once`);
+}
+check(!/call us today/i.test(home), 'homepage no longer says "call us today"');
+check(/<a[^>]+href="#contact"[^>]*>contact us today<\/a>/.test(pages["/"]), '"contact us today" links to #contact');
+check(!/Speciliast|Speciliast/i.test(home), "homepage has no known history typos");
+check(!/knockout/i.test(pages["/"]), "homepage has no Knockouts reference");
+for (const path of ALL_PAGES) {
+  check(!/knockout/i.test(pages[path]), `${path} has no Knockouts reference`);
+}
+
 console.log("\n[7] robots.txt and sitemap.xml");
 check(/Allow: \//.test(pages["/robots.txt"]), "robots.txt allows crawling");
 check(/Sitemap: https:\/\/jasada\.com\/sitemap\.xml/.test(pages["/robots.txt"]), "robots.txt references the sitemap");

@@ -14,8 +14,8 @@ import { SiteShell } from "@/components/SiteShell";
 import {
   EXPERTISE_AREAS,
   EXPERTISE_INTRO,
-  HISTORY_FULL,
-  HISTORY_TEASER,
+  HISTORY_INTRO,
+  HISTORY_MORE,
   SITE,
 } from "@/lib/site";
 import { YSS } from "@/lib/youth-sports-site";
@@ -72,8 +72,8 @@ export default function Home() {
               Quick history
             </h3>
             <HistoryExpandable
-              teaser={HISTORY_TEASER}
-              fullParagraphs={HISTORY_FULL}
+              intro={HISTORY_INTRO}
+              moreParagraphs={HISTORY_MORE}
             />
 
             <h3 className="cds--type-productive-heading-03 cds--margin-top-07 cds--margin-bottom-03">
@@ -140,14 +140,15 @@ export default function Home() {
                 About JASADA, LLC
               </h2>
               <h3 className="cds--type-productive-heading-03 cds--margin-bottom-03">
-                Why us?
+                Why Us?
               </h3>
-              <p className="cds--type-body-01">
+              <p className="cds--type-body-01 why-us-text">
                 Business partners are key—that&apos;s why when it comes to
                 partner and client selection, we&apos;re choosy. We want to give
                 each of you the time and guidance you deserve. Whether you&apos;re
                 seeking a strategic alliance with the right partner or a special
-                skillset or tool, call us today. Together we&apos;ll create and
+                skillset or tool,{" "}
+                <Link href="#contact">contact us today</Link>. Together we&apos;ll create and
                 refine your plan for success. We didn&apos;t get there alone. And
                 neither will you.
               </p>
