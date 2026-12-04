@@ -1,194 +1,313 @@
-import {
-  Button,
-  Column,
-  Grid,
-  Layer,
-  Link,
-  Tile,
-} from "@carbon/react";
-import { HeroBand } from "@/components/HeroBand";
+import { ArrowRight, Code, Partnership, Roadmap } from "@carbon/icons-react";
 import { BrandLogo } from "@/components/BrandLogo";
-import { HistoryExpandable } from "@/components/HistoryExpandable";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteShell } from "@/components/SiteShell";
 import {
-  EXPERTISE_AREAS,
-  EXPERTISE_INTRO,
-  HISTORY_INTRO,
-  HISTORY_MORE,
-  SITE,
-} from "@/lib/site";
-import { YSS } from "@/lib/youth-sports-site";
+  CAPABILITIES,
+  CAPABILITIES_INTRO,
+  CONTACT,
+  HERO,
+  HISTORY_CONTINUED,
+  HISTORY_LEAD,
+  PRODUCTS,
+  TIMELINE,
+  TIMELINE_NOTE,
+  WHY_CLOSING,
+  WHY_POINTS,
+} from "@/lib/home-content";
+import { EMBLEM_IMAGE_ALT, EMBLEM_TRADEMARK_NOTICE, SITE } from "@/lib/site";
+import { YSS, YSS_PATHS } from "@/lib/youth-sports-site";
+
+const CAPABILITY_ICONS = {
+  consulting: Roadmap,
+  technology: Code,
+  alliances: Partnership,
+} as const;
 
 export default function Home() {
   return (
-    <SiteShell>
-      <HeroBand />
-
-      <Layer level={1}>
-        <section
-          id="welcome"
-          aria-labelledby="welcome-heading"
-          className="cds--padding-top-09 cds--padding-bottom-09"
-        >
-          <Grid narrow>
-            <Column lg={10} md={8} sm={4}>
-              <h2
-                id="welcome-heading"
-                className="cds--type-productive-heading-04 cds--margin-bottom-05 page-section-title"
-              >
-                Welcome
-              </h2>
-              <Tile className="welcome-panel cds--padding-06 cds--margin-bottom-05">
-                <p className="cds--type-body-01 page-section-lead">
-                  Have a look around and learn all there is to know about JASADA,
-                  LLC. Take a moment to drop us a line so we can talk about next
-                  steps.
-                </p>
-                <div className="cds--margin-top-05">
-                  <Link href="#services">Find out more</Link>
-                </div>
-              </Tile>
-            </Column>
-          </Grid>
-        </section>
-      </Layer>
-
-      <section
-        id="services"
-        aria-labelledby="services-heading"
-        className="cds--padding-top-09 cds--padding-bottom-09"
-      >
-        <Grid narrow>
-          <Column lg={10} md={8} sm={4}>
-            <h2
-              id="services-heading"
-              className="cds--type-productive-heading-04 cds--margin-bottom-06 page-section-title"
-            >
-              What we do
-            </h2>
-
-            <h3 className="cds--type-productive-heading-03 cds--margin-bottom-03">
-              Quick history
-            </h3>
-            <HistoryExpandable
-              intro={HISTORY_INTRO}
-              moreParagraphs={HISTORY_MORE}
-            />
-
-            <h3 className="cds--type-productive-heading-03 cds--margin-top-07 cds--margin-bottom-03">
-              Our expertise
-            </h3>
-            <Tile className="cds--margin-bottom-05 expertise-panel">
-              <p className="cds--type-body-01 cds--margin-bottom-04">
-                {EXPERTISE_INTRO}
-              </p>
-              <ul className="expertise-list">
-                {EXPERTISE_AREAS.map((area) => (
-                  <li key={area} className="cds--type-body-01">
-                    {area}
-                  </li>
-                ))}
-              </ul>
-            </Tile>
-          </Column>
-        </Grid>
-      </section>
-
-      <section
-        id="products"
-        aria-labelledby="products-heading"
-        className="cds--padding-top-09 cds--padding-bottom-09"
-      >
-        <Grid narrow>
-          <Column lg={10} md={8} sm={4}>
-            <h2
-              id="products-heading"
-              className="cds--type-productive-heading-04 cds--margin-bottom-05 page-section-title"
-            >
-              Products
-            </h2>
-            <Tile className="welcome-panel cds--padding-06">
-              <h3 className="cds--type-productive-heading-03 cds--margin-bottom-03">
-                {YSS.name}
-              </h3>
-              <p className="cds--type-body-01 cds--margin-bottom-05">
-                {YSS.name} is a JASADA platform designed to help independent
-                youth sports organizations manage their websites, teams,
-                rosters, schedules, documents and member communications.
-              </p>
-              <Button kind="primary" href={YSS.basePath}>
-                Learn about {YSS.name}
-              </Button>
-            </Tile>
-          </Column>
-        </Grid>
-      </section>
-
-      <Layer level={1}>
-        <section
-          id="about"
-          aria-labelledby="about-heading"
-          className="cds--padding-top-09 cds--padding-bottom-09"
-        >
-          <Grid narrow>
-            <Column lg={10} md={8} sm={4}>
-              <h2
-                id="about-heading"
-                className="cds--type-productive-heading-04 cds--margin-bottom-05 page-section-title"
-              >
-                About JASADA, LLC
-              </h2>
-              <h3 className="cds--type-productive-heading-03 cds--margin-bottom-03">
-                Why Us?
-              </h3>
-              <p className="cds--type-body-01 why-us-text">
-                Business partners are key—that&apos;s why when it comes to
-                partner and client selection, we&apos;re choosy. We want to give
-                each of you the time and guidance you deserve. Whether you&apos;re
-                seeking a strategic alliance with the right partner or a special
-                skillset or tool,{" "}
-                <Link href="#contact">contact us today</Link>. Together we&apos;ll create and
-                refine your plan for success. We didn&apos;t get there alone. And
-                neither will you.
-              </p>
-            </Column>
-          </Grid>
-        </section>
-      </Layer>
-
-      <section
-        id="contact"
-        aria-labelledby="contact-heading"
-        className="contact-section cds--padding-top-09 cds--padding-bottom-10"
-      >
-        <Grid narrow>
-          <Column lg={8} md={6} sm={4}>
-            <div className="contact-panel">
-              <div className="contact-panel__watermark" aria-hidden>
-                <BrandLogo variant="watermark" alt="" />
-              </div>
-              <Tile className="contact-panel__tile cds--padding-06">
-                <h2
-                  id="contact-heading"
-                  className="cds--type-productive-heading-04 cds--margin-bottom-05 page-section-title"
-                >
-                  Email us
-                </h2>
-                <p className="cds--type-body-01 cds--margin-bottom-05">
-                  Ready to talk? Send us a message and we&apos;ll follow up on next
-                  steps.
-                </p>
-                <Button kind="primary" href={`mailto:${SITE.contactEmail}`}>
-                  Email us
-                </Button>
-              </Tile>
-            </div>
-          </Column>
-        </Grid>
-      </section>
-
+    <SiteShell flush>
+      <Hero />
+      <Capabilities />
+      <Products />
+      <History />
+      <WhyJasada />
+      <Contact />
       <SiteFooter />
     </SiteShell>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="jh-hero" aria-labelledby="hero-heading">
+      <div className="jh-container">
+        <div className="jh-hero__grid">
+          <div className="jh-hero__copy">
+            <p className="jh-eyebrow jh-eyebrow--gold">
+              {SITE.title.trim()} · {HERO.eyebrow}
+            </p>
+            <h1 id="hero-heading" className="jh-hero__title">
+              {HERO.heading}
+            </h1>
+            <p className="jh-hero__lead">{HERO.lead}</p>
+            <div className="jh-actions">
+              <a className="jh-btn jh-btn--primary" href="#contact">
+                Contact us
+                <ArrowRight size={20} aria-hidden="true" />
+              </a>
+              <a className="jh-btn jh-btn--ghost" href="#capabilities">
+                What we do
+              </a>
+            </div>
+          </div>
+          <figure className="jh-hero__figure">
+            <BrandLogo variant="hero" alt={EMBLEM_IMAGE_ALT} priority />
+            <figcaption className="jh-hero__caption">
+              {EMBLEM_TRADEMARK_NOTICE}
+            </figcaption>
+          </figure>
+        </div>
+
+        <dl className="jh-facts">
+          {HERO.facts.map((fact) => (
+            <div key={fact.label} className="jh-facts__item">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  lead,
+}: Readonly<{ id: string; eyebrow: string; title: string; lead?: string }>) {
+  return (
+    <div className="jh-section__head">
+      <p className="jh-eyebrow">{eyebrow}</p>
+      <h2 id={id} className="jh-h2">
+        {title}
+      </h2>
+      {lead ? <p className="jh-lead">{lead}</p> : null}
+    </div>
+  );
+}
+
+function Capabilities() {
+  return (
+    <section
+      id="capabilities"
+      className="jh-section jh-section--paper"
+      aria-labelledby="capabilities-heading"
+    >
+      <div className="jh-container">
+        <SectionHeading
+          id="capabilities-heading"
+          eyebrow="What we do"
+          title="Consulting and technology, built on experience"
+          lead={CAPABILITIES_INTRO}
+        />
+        <ul className="jh-cards">
+          {CAPABILITIES.map((item) => {
+            const Icon = CAPABILITY_ICONS[item.id];
+            return (
+              <li key={item.id} className="jh-card">
+                <span className="jh-card__icon" aria-hidden="true">
+                  <Icon size={28} />
+                </span>
+                <h3 className="jh-card__title">{item.title}</h3>
+                <p className="jh-card__text">{item.text}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Products() {
+  return (
+    <section
+      id="products"
+      className="jh-section"
+      aria-labelledby="products-heading"
+    >
+      <div className="jh-container">
+        <SectionHeading
+          id="products-heading"
+          eyebrow="Products"
+          title="Platforms from JASADA"
+        />
+        <ul className="jh-products">
+          {PRODUCTS.map((product) => (
+            <li key={product.id} className="jh-product">
+              <div className="jh-product__main">
+                <p className="jh-product__label">{product.label}</p>
+                <h3 className="jh-product__name">{product.name}</h3>
+                <p className="jh-product__text">{product.description}</p>
+                <div className="jh-actions">
+                  <a className="jh-btn jh-btn--primary" href={product.href}>
+                    {product.cta}
+                    <ArrowRight size={20} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+              <ul
+                className="jh-product__links"
+                aria-label={`${product.name} information`}
+              >
+                <li>
+                  <a href={YSS_PATHS.privacy}>Privacy Policy</a>
+                </li>
+                <li>
+                  <a href={YSS_PATHS.terms}>Terms of Service</a>
+                </li>
+                <li>
+                  <a href={YSS_PATHS.smsTerms}>SMS Terms</a>
+                </li>
+                <li>
+                  <a href={YSS_PATHS.support}>Support</a>
+                </li>
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function History() {
+  return (
+    <section
+      id="history"
+      className="jh-section jh-section--paper"
+      aria-labelledby="history-heading"
+    >
+      <div className="jh-container jh-history">
+        <div className="jh-history__intro">
+          <SectionHeading
+            id="history-heading"
+            eyebrow="Since 1983"
+            title="Our history"
+            lead={HISTORY_LEAD}
+          />
+        </div>
+
+        <div className="jh-history__timeline">
+          <ol className="jh-timeline">
+            {TIMELINE.map((entry) => (
+              <li
+                key={entry.when}
+                className={
+                  entry.historical
+                    ? "jh-timeline__item jh-timeline__item--historical"
+                    : "jh-timeline__item"
+                }
+              >
+                <p className="jh-timeline__when">
+                  <span>{entry.when}</span>
+                  {entry.historical ? (
+                    <span className="jh-tag">Historical</span>
+                  ) : null}
+                </p>
+                <h3 className="jh-timeline__title">{entry.title}</h3>
+                <p className="jh-timeline__text">{entry.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="jh-note">{TIMELINE_NOTE}</p>
+        </div>
+
+        <details className="jh-history__more">
+          <summary>
+            <span className="jh-more__closed">Read the complete history</span>
+            <span className="jh-more__open">Hide the complete history</span>
+          </summary>
+          <div className="jh-history__narrative">
+            {HISTORY_CONTINUED.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </details>
+      </div>
+    </section>
+  );
+}
+
+function WhyJasada() {
+  return (
+    <section
+      id="why-jasada"
+      className="jh-section jh-section--ink"
+      aria-labelledby="why-heading"
+    >
+      <div className="jh-container">
+        <SectionHeading id="why-heading" eyebrow="Why us" title="Why JASADA?" />
+        <ul className="jh-why">
+          {WHY_POINTS.map((point) => (
+            <li key={point.id} className="jh-why__item">
+              <h3 className="jh-why__title">{point.title}</h3>
+              <p className="jh-why__text">
+                {point.text}
+                {"linkText" in point ? (
+                  <>
+                    {" "}
+                    <a href="#contact">{point.linkText}</a>
+                    {point.textAfter}
+                  </>
+                ) : null}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="jh-why__closing">{WHY_CLOSING}</p>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section
+      id="contact"
+      className="jh-section jh-section--contact"
+      aria-labelledby="contact-heading"
+    >
+      <div className="jh-container">
+        <div className="jh-contact">
+          <div className="jh-contact__copy">
+            <p className="jh-eyebrow">Contact</p>
+            <h2 id="contact-heading" className="jh-h2">
+              {CONTACT.heading}
+            </h2>
+            <p className="jh-lead">{CONTACT.text}</p>
+            <div className="jh-actions">
+              <a
+                className="jh-btn jh-btn--primary"
+                href={`mailto:${SITE.contactEmail}`}
+              >
+                Email {SITE.contactEmail}
+                <ArrowRight size={20} aria-hidden="true" />
+              </a>
+            </div>
+            <p className="jh-contact__support">
+              Looking for help with {YSS.name}?{" "}
+              <a href={YSS_PATHS.support}>Visit the support page</a>.
+            </p>
+          </div>
+          <div className="jh-contact__mark">
+            <BrandLogo variant="gold" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

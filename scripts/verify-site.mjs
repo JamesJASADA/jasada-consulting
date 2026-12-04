@@ -204,35 +204,92 @@ for (const path of ALL_PAGES) {
   );
 }
 
-console.log("\n[6b] Corporate history and Why Us? (homepage)");
-const home = text("/");
+console.log("\n[6b] Homepage: structure, history and Why JASADA?");
+// Tags become spaces in visibleText; close the gap before punctuation that follows a link.
+const home = text("/").replace(/\s+([.,;:!?])/g, "$1");
+const homeHtml = pages["/"];
 const occurrences = (needle) => home.split(needle).length - 1;
-for (const phrase of [
-  "started in 1983",
-  "Jeopardy controller for Desert Shadows Elementary School in Arizona",
-  "inventory control for Hazelwood Enterprises in New Mexico",
-  "in January 1989, JASADA, Inc. was created to become an IBM Application Specialist Firm",
-  "first customer being Futures for Children",
-  "New Mexico Horse Racing Commission",
-  "Washington State's Horse Racing Commission",
-  "IBM Authorized Marketing Assistant",
-  "These IBM relationships are part of JASADA, Inc.'s history and do not represent current IBM authorizations",
-  "diversified approach with unified operating entities",
-  "JASADA Trucking, Inc. was the first member of the 2012 renewed direction",
-  "followed by JASADA Venture Capital, LLC",
-  "February 1989",
-  "Why Us?",
-  "contact us today",
-]) {
-  check(occurrences(phrase) === 1, `homepage includes "${phrase}" exactly once`);
+
+// Section landmarks and navigation
+for (const id of ["capabilities", "products", "history", "why-jasada", "contact"]) {
+  check(new RegExp(`<section[^>]+id="${id}"`).test(homeHtml), `homepage has section #${id}`);
+  check(homeHtml.includes(`href="/#${id}"`), `navigation links to /#${id}`);
 }
-check(!/call us today/i.test(home), 'homepage no longer says "call us today"');
-check(/<a[^>]+href="#contact"[^>]*>contact us today<\/a>/.test(pages["/"]), '"contact us today" links to #contact');
-check(!/Speciliast|Speciliast/i.test(home), "homepage has no known history typos");
-check(!/knockout/i.test(pages["/"]), "homepage has no Knockouts reference");
+check(/aria-label="Open navigation menu"/.test(homeHtml), "mobile navigation menu button is present");
+check(/class="site-header-cta"/.test(homeHtml), "header has a Contact us call to action");
+
+// Complete history: lead is visible once; the expandable narrative continues from it
+const lead = "James A. Sanders and Diversified Associates (JASADA) was started in 1983 with the goal to deliver value to our customers.";
+check(occurrences(lead) === 1, "history introduction appears exactly once");
+const details = homeHtml.match(/<details class="jh-history__more">([\s\S]*?)<\/details>/);
+check(Boolean(details), "complete history is a native details element");
+const narrative = details ? visibleText(details[1]) : "";
+check(!narrative.includes("started in 1983"), "expanded history does not repeat the introduction");
+for (const phrase of [
+  "The long-term goal is to make any JASADA venture the measurement by which other businesses measure their competition",
+  "Ventures have included wholesaling, software with a Jeopardy controller for Desert Shadows Elementary School in Arizona, inventory control for Hazelwood Enterprises in New Mexico, and, in January 1989, JASADA, Inc. was created to become an IBM Application Specialist Firm with its first customer being Futures for Children",
+  "did work for the New Mexico Horse Racing Commission",
+  "This package was sold to Washington State's Horse Racing Commission",
+  "JASADA, Inc. became an IBM Authorized Marketing Assistant with the contract and sale to Washington State",
+  "These IBM relationships are part of JASADA, Inc.'s history and do not represent current IBM authorizations",
+  "The JASADA logo represents a diversified approach with unified operating entities",
+  "JASADA Trucking, Inc. was the first member of the 2012 renewed direction of the original JASADA partnership, followed by JASADA Venture Capital, LLC",
+  "The JASADA emblem was originally registered with the State of New Mexico's Secretary of State in February 1989",
+]) {
+  check(
+    home.includes(phrase),
+    `history narrative includes "${phrase.slice(0, 60)}${phrase.length > 60 ? "..." : ""}"`,
+  );
+}
+check(
+  !/IBM Application Specialist Firm[^.]*\b(is|are) (a|an|currently)\b/i.test(home) &&
+    !/(currently|is now|remains) an? IBM/i.test(home),
+  "no wording presents IBM relationships as current",
+);
+
+// Timeline
+const timelineItems = homeHtml.match(/class="jh-timeline__item[ "]/g) ?? [];
+check(timelineItems.length === 7, `timeline has 7 milestones (${timelineItems.length})`);
+check((homeHtml.match(/class="jh-tag">Historical</g) ?? []).length === 2, "two IBM-era milestones are tagged Historical");
+for (const phrase of ["1983", "January 1989", "February 1989", "2012", "Today"]) {
+  check(
+    new RegExp(`<p class="jh-timeline__when"><span>${phrase}</span>`).test(homeHtml),
+    `timeline includes the ${phrase} milestone`,
+  );
+}
+check(home.includes("Entries tagged Historical describe past work"), "timeline explains the Historical tag");
+
+// Why JASADA?
+check(/<h2[^>]*>Why JASADA\?<\/h2>/.test(homeHtml), "section is titled Why JASADA?");
+for (const sentence of [
+  "Business partners are key—that's why when it comes to partner and client selection, we're choosy.",
+  "We want to give each of you the time and guidance you deserve.",
+  "Whether you're seeking a strategic alliance with the right partner or a special skillset or tool, contact us today.",
+  "Together we'll create and refine your plan for success.",
+  "We didn't get there alone. And neither will you.",
+]) {
+  check(occurrences(sentence) === 1, `original sentence kept once: "${sentence.slice(0, 50)}..."`);
+}
+check(!/call us/i.test(home), 'homepage does not say "call us"');
+check(!/Why Us\?/.test(home), 'homepage no longer uses the "Why Us?" heading');
+check(/<a[^>]+href="#contact"[^>]*>contact us today<\/a>/.test(homeHtml), '"contact us today" links to #contact');
+check(!/Speciliast/i.test(home), "homepage has no known history typos");
+
+// Products and capabilities
+check(home.includes("Youth Sports Site is a JASADA platform designed to help independent youth sports organizations manage their websites, teams, rosters, schedules, documents and member communications."), "products section uses the approved Youth Sports Site description");
+for (const href of ["/youth-sports-site", "/youth-sports-site/privacy", "/youth-sports-site/terms", "/youth-sports-site/sms-terms", "/youth-sports-site/support"]) {
+  check(homeHtml.includes(`href="${href}"`), `homepage links to ${href}`);
+}
+check(/Business consulting/.test(home) && /Technology solutions/.test(home) && /Strategic alliances/.test(home), "three capability cards are present");
+
+// Scope protection
 for (const path of ALL_PAGES) {
   check(!/knockout/i.test(pages[path]), `${path} has no Knockouts reference`);
 }
+check(
+  !/testimonial|customers served|clients served|award[- ]winning|certified|partner(ed)? with (IBM|Microsoft|Google)/i.test(home),
+  "homepage makes no testimonial, customer-count, certification or partnership claims",
+);
 
 console.log("\n[7] robots.txt and sitemap.xml");
 check(/Allow: \//.test(pages["/robots.txt"]), "robots.txt allows crawling");

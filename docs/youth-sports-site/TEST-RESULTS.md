@@ -74,7 +74,7 @@ Merge commit `1e2deef` on `main`; deployment `jasada-consulting-d60bqwku7`, stat
 | Private information | No EIN, street address, personal phone number, or email other than `contact@jasada.com` (and fictional `@example.com`) on any page |
 | Unverified claims | No Google API policy or Limited Use claim, no certification or security guarantee; policy "Last updated" is December 3, 2026 |
 
-## Corporate history and "Why Us?" update (branch `feature/corporate-history-why-us`, not deployed)
+## Corporate history and "Why Us?" update (superseded by the homepage refresh; see `docs/homepage-refresh/README.md`)
 
 - ESLint, `tsc` and `next build` pass.
 - `npm run verify:site` against a local production build: all checks pass (241), including new checks that each history fact appears exactly once, the IBM historical statement is present, "call us today" is gone, "contact us today" links to `#contact`, and no Knockouts reference exists on any page.

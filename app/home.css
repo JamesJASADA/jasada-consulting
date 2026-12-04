@@ -1,0 +1,667 @@
+/*
+ * Corporate homepage. Section rhythm: black hero, paper capabilities, white
+ * products, paper history, ink "Why JASADA?", white contact, black footer.
+ * Spacing is explicit because the Carbon spacing utility classes are not
+ * defined in this build.
+ */
+
+/* ——— Shared building blocks ——— */
+.jh-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--jasada-gold-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.jh-eyebrow--gold,
+.jh-section--ink .jh-eyebrow {
+  color: var(--jasada-accent);
+}
+
+.jh-h2 {
+  margin: 0;
+  color: var(--jasada-ink);
+  font-family: var(--jasada-serif);
+  font-size: clamp(1.875rem, 4.2vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.jh-h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 1rem;
+  background: var(--jasada-accent);
+}
+
+.jh-lead {
+  max-width: 44rem;
+  margin: 1.25rem 0 0;
+  color: var(--jasada-muted);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.jh-section {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  background: #ffffff;
+  color: var(--jasada-ink);
+}
+
+.jh-section--paper {
+  background: var(--jasada-paper);
+}
+
+.jh-section__head {
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.jh-section a:not(.jh-btn) {
+  color: var(--jasada-gold-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jh-section a:not(.jh-btn):hover {
+  text-decoration-thickness: 2px;
+}
+
+.jh-section a:focus-visible,
+.jh-section summary:focus-visible {
+  outline: 3px solid #0f62fe;
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.jh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.jh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.jh-btn--primary {
+  background: var(--jasada-accent);
+  color: var(--jasada-ink);
+}
+
+.jh-btn--primary:hover {
+  background: var(--jasada-accent-bright);
+}
+
+.jh-btn--ghost {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.jh-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.jh-hero a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.jh-section--ink a:focus-visible,
+.jh-product a:focus-visible {
+  outline-color: #ffffff;
+}
+
+.jh-btn:focus-visible {
+  outline: 3px solid #0f62fe;
+  outline-offset: 2px;
+}
+
+.jh-hero .jh-btn:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ——— Hero ——— */
+.jh-hero {
+  background: #000000;
+  color: #ffffff;
+  border-bottom: 3px solid var(--jasada-accent);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.jh-hero__grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 1056px) {
+  .jh-hero__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 4rem;
+  }
+}
+
+.jh-hero__title {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--jasada-serif);
+  font-size: clamp(2.5rem, 6.4vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.jh-hero__lead {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  color: #d9dde2;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.jh-hero__figure {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 24rem);
+}
+
+@media (min-width: 1056px) {
+  .jh-hero__figure {
+    justify-self: end;
+  }
+}
+
+.jh-hero__caption {
+  margin-top: 0.5rem;
+  color: #aab1b9;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Established / focus / product strip */
+.jh-facts {
+  display: grid;
+  gap: 0;
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.jh-facts__item {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.jh-facts__item:last-child {
+  border-bottom: 0;
+}
+
+.jh-facts dt {
+  margin: 0 0 0.25rem;
+  color: var(--jasada-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jh-facts dd {
+  margin: 0;
+  font-family: var(--jasada-serif);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+
+@media (min-width: 672px) {
+  .jh-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .jh-facts__item {
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    border-bottom: 0;
+  }
+
+  .jh-facts__item + .jh-facts__item {
+    padding-left: 1.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ——— Capabilities ——— */
+.jh-cards {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .jh-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.jh-card {
+  padding: 1.75rem;
+  background: #ffffff;
+  border: 1px solid var(--jasada-line);
+  border-top: 3px solid var(--jasada-accent);
+}
+
+.jh-card__icon {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--jasada-gold-text);
+}
+
+.jh-card__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--jasada-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.jh-card__text {
+  margin: 0;
+  color: var(--jasada-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ——— Products ——— */
+.jh-products {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jh-product {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--jasada-ink);
+  border-left: 4px solid var(--jasada-accent);
+  color: #ffffff;
+}
+
+/* A single product spans the row: copy on the left, product links on the right. */
+@media (min-width: 900px) {
+  .jh-product:only-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .jh-product:only-child .jh-product__main {
+    grid-column: 1;
+  }
+
+  .jh-product:only-child .jh-product__links {
+    flex-direction: column;
+    grid-column: 2;
+    margin: 0;
+    padding: 0 0 0 2rem;
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+  }
+}
+
+.jh-product__label {
+  margin: 0 0 0.75rem;
+  color: var(--jasada-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jh-product__name {
+  margin: 0;
+  font-family: var(--jasada-serif);
+  font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.jh-product__text {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: #d9dde2;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.jh-product__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  list-style: none;
+}
+
+.jh-section .jh-product__links a {
+  color: #e8cf7a;
+  font-size: 0.9375rem;
+}
+
+/* ——— History ——— */
+.jh-history {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 1056px) {
+  .jh-history {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      "intro timeline"
+      "more timeline"
+      ". timeline";
+    column-gap: 4rem;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .jh-history__intro {
+    grid-area: intro;
+  }
+
+  .jh-history__timeline {
+    grid-area: timeline;
+  }
+
+  .jh-history__more {
+    grid-area: more;
+  }
+}
+
+.jh-history__intro .jh-section__head {
+  margin-bottom: 0;
+}
+
+.jh-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 2rem;
+  list-style: none;
+}
+
+.jh-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.4375rem;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--jasada-accent),
+    var(--jasada-accent-soft)
+  );
+}
+
+.jh-timeline__item {
+  position: relative;
+  padding-bottom: 1.75rem;
+}
+
+.jh-timeline__item:last-child {
+  padding-bottom: 0.25rem;
+}
+
+.jh-timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  left: -2rem;
+  width: 1rem;
+  height: 1rem;
+  box-sizing: border-box;
+  border: 3px solid var(--jasada-accent);
+  border-radius: 50%;
+  background: var(--jasada-paper);
+}
+
+/* Past relationships: hollow grey marker plus a visible "Historical" tag. */
+.jh-timeline__item--historical::before {
+  border-color: #7b838c;
+}
+
+.jh-timeline__item:last-child::before {
+  background: var(--jasada-accent);
+}
+
+.jh-timeline__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+  color: var(--jasada-gold-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jh-tag {
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid #5d646c;
+  border-radius: 999px;
+  color: #3d444b;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+
+.jh-timeline__title {
+  margin: 0 0 0.375rem;
+  font-family: var(--jasada-serif);
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.jh-timeline__text {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--jasada-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.jh-note {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  padding-left: 2rem;
+  color: var(--jasada-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Complete narrative (native details element: works without JavaScript) */
+.jh-history__more {
+  margin-top: 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--jasada-line);
+  border-left: 3px solid var(--jasada-accent);
+}
+
+@media (min-width: 1056px) {
+  .jh-history__more {
+    margin-top: 2rem;
+  }
+}
+
+.jh-history__more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  color: var(--jasada-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.jh-history__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.jh-history__more summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.25rem;
+  border-right: 2px solid var(--jasada-gold-text);
+  border-bottom: 2px solid var(--jasada-gold-text);
+  transform: rotate(45deg);
+}
+
+.jh-history__more[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.jh-more__open,
+.jh-history__more[open] .jh-more__closed {
+  display: none;
+}
+
+.jh-history__more[open] .jh-more__open {
+  display: inline;
+}
+
+.jh-history__narrative {
+  padding: 0.25rem 1.25rem 0.5rem;
+  border-top: 1px solid var(--jasada-line);
+}
+
+.jh-history__narrative p {
+  margin: 1rem 0;
+  color: var(--jasada-ink);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ——— Why JASADA? ——— */
+.jh-section--ink {
+  background: var(--jasada-ink);
+  color: #ffffff;
+}
+
+.jh-section--ink .jh-h2 {
+  color: #ffffff;
+}
+
+.jh-section--ink a:not(.jh-btn) {
+  color: #e8cf7a;
+}
+
+.jh-why {
+  display: grid;
+  gap: 2rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 672px) {
+  .jh-why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.jh-why__item {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.jh-why__title {
+  margin: 0 0 0.5rem;
+  color: var(--jasada-accent);
+  font-family: var(--jasada-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.jh-why__text {
+  margin: 0;
+  color: #dde1e5;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.jh-why__closing {
+  max-width: 40rem;
+  margin: clamp(2rem, 5vw, 3.25rem) 0 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--jasada-accent);
+  font-family: var(--jasada-serif);
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* ——— Contact ——— */
+.jh-contact {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--jasada-paper);
+  border: 1px solid var(--jasada-line);
+  border-top: 3px solid var(--jasada-accent);
+}
+
+@media (min-width: 900px) {
+  .jh-contact {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: 3rem;
+  }
+}
+
+.jh-contact__mark {
+  width: 6.5rem;
+}
+
+@media (min-width: 900px) {
+  .jh-contact__mark {
+    width: 100%;
+  }
+}
+
+.jh-contact__support {
+  margin: 1.25rem 0 0;
+  color: var(--jasada-muted);
+  font-size: 0.9375rem;
+}
