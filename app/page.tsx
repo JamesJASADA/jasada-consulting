@@ -9,13 +9,16 @@ import {
 import { HeroBand } from "@/components/HeroBand";
 import { BrandLogo } from "@/components/BrandLogo";
 import { HistoryExpandable } from "@/components/HistoryExpandable";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteShell } from "@/components/SiteShell";
 import {
-  EMBLEM_TRADEMARK_NOTICE,
+  EXPERTISE_AREAS,
+  EXPERTISE_INTRO,
   HISTORY_FULL,
   HISTORY_TEASER,
   SITE,
 } from "@/lib/site";
+import { YSS } from "@/lib/youth-sports-site";
 
 export default function Home() {
   return (
@@ -77,9 +80,46 @@ export default function Home() {
               Our expertise
             </h3>
             <Tile className="cds--margin-bottom-05 expertise-panel">
-              <p className="cds--type-body-01 cds--text-secondary">
-                (Add historical expertise here)
+              <p className="cds--type-body-01 cds--margin-bottom-04">
+                {EXPERTISE_INTRO}
               </p>
+              <ul className="expertise-list">
+                {EXPERTISE_AREAS.map((area) => (
+                  <li key={area} className="cds--type-body-01">
+                    {area}
+                  </li>
+                ))}
+              </ul>
+            </Tile>
+          </Column>
+        </Grid>
+      </section>
+
+      <section
+        id="products"
+        aria-labelledby="products-heading"
+        className="cds--padding-top-09 cds--padding-bottom-09"
+      >
+        <Grid narrow>
+          <Column lg={10} md={8} sm={4}>
+            <h2
+              id="products-heading"
+              className="cds--type-productive-heading-04 cds--margin-bottom-05 page-section-title"
+            >
+              Products
+            </h2>
+            <Tile className="welcome-panel cds--padding-06">
+              <h3 className="cds--type-productive-heading-03 cds--margin-bottom-03">
+                {YSS.name}
+              </h3>
+              <p className="cds--type-body-01 cds--margin-bottom-05">
+                {YSS.name} is a JASADA platform designed to help independent
+                youth sports organizations manage their websites, teams,
+                rosters, schedules, documents and member communications.
+              </p>
+              <Button kind="primary" href={YSS.basePath}>
+                Learn about {YSS.name}
+              </Button>
             </Tile>
           </Column>
         </Grid>
@@ -147,23 +187,7 @@ export default function Home() {
         </Grid>
       </section>
 
-      <footer className="site-footer cds--padding-top-07 cds--padding-bottom-07">
-        <Grid narrow>
-          <Column lg={16}>
-            <div className="site-footer__inner">
-              <BrandLogo variant="footer" alt="" />
-              <div className="site-footer__text">
-                <p className="cds--helper-text-01 site-footer__copy">
-                  Copyright © 1983, 2026 JASADA, LLC — All rights reserved.
-                </p>
-                <p className="cds--helper-text-01 site-footer__tm">
-                  {EMBLEM_TRADEMARK_NOTICE}
-                </p>
-              </div>
-            </div>
-          </Column>
-        </Grid>
-      </footer>
+      <SiteFooter />
     </SiteShell>
   );
 }

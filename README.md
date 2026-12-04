@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [Carbon Design System](https://www.carbondesignsystem.com/) (`@carbon/react`) for layout and UI components.
 
+## Youth Sports Site pages and verification
+
+The public Youth Sports Site product pages live under `app/youth-sports-site/`. Project notes, test results and the internal Twilio worksheet are in `docs/youth-sports-site/`. After `npm run build` and `npx next start -p 3100`, run `BASE_URL=http://localhost:3100 npm run verify:site` to check routes, links, disclosures and content rules.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

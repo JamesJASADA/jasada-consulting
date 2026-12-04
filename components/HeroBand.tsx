@@ -31,7 +31,7 @@ export function HeroBand() {
               <Button
                 href="#contact"
                 renderIcon={ArrowRight}
-                iconDescription="Go to booking"
+                iconDescription="Go to contact section"
               >
                 Email us
               </Button>

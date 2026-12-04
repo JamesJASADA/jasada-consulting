@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import "@carbon/styles/css/styles.css";
 import "./globals.css";
+import "./product-pages.css";
 import { CarbonProviders } from "@/components/CarbonProviders";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
     default: "JASADA, LLC | Experienced Consulting",
     template: "%s | JASADA, LLC",

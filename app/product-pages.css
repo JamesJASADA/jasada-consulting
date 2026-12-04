@@ -1,0 +1,322 @@
+/*
+ * Styles added with the Youth Sports Site introduction: shared footer links,
+ * the homepage expertise list, product pages, long-form policy text, and the
+ * static SMS opt-in demonstration mockups. Existing corporate styles live in
+ * globals.css and are unchanged.
+ */
+
+/* Keep in-page anchor targets clear of the fixed header. */
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+/* ——— Expertise list (home) ——— */
+.expertise-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.expertise-list li {
+  margin-bottom: var(--cds-spacing-02, 0.25rem);
+}
+
+/* ——— Footer: Youth Sports Site links ——— */
+.site-footer__links-title {
+  margin: 0 0 var(--cds-spacing-03, 0.5rem);
+  color: var(--cds-text-secondary, #525252);
+}
+
+.site-footer__links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cds-spacing-03, 0.5rem) var(--cds-spacing-06, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Spacing here is explicit because the Carbon spacing utility classes used
+   elsewhere (cds--margin-*, cds--padding-*) are not defined in this build. */
+.site-footer__links {
+  margin-top: var(--cds-spacing-06, 1.5rem);
+}
+
+/* ——— Product pages ——— */
+.product-page {
+  padding-top: var(--cds-spacing-07, 2rem);
+  padding-bottom: var(--cds-spacing-09, 4rem);
+}
+
+.product-page nav.product-subnav {
+  margin: var(--cds-spacing-05, 1rem) 0 var(--cds-spacing-07, 2rem);
+}
+
+.product-page .legal-prose {
+  margin-top: var(--cds-spacing-06, 1.5rem);
+}
+
+.product-page .cds--breadcrumb {
+  padding-bottom: var(--cds-spacing-03, 0.5rem);
+}
+
+.product-page__title {
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.25;
+  margin: 0 0 var(--cds-spacing-05, 1rem);
+}
+
+@media (min-width: 672px) {
+  .product-page__title {
+    font-size: 2.5rem;
+  }
+}
+
+.product-page__lead {
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--cds-text-secondary, #525252);
+  margin: 0 0 var(--cds-spacing-04, 0.75rem);
+}
+
+.product-page__updated {
+  margin: 0;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.product-subnav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cds-spacing-03, 0.5rem) var(--cds-spacing-05, 1rem);
+  margin: 0;
+  padding: var(--cds-spacing-03, 0.5rem) 0;
+  list-style: none;
+  border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  border-bottom: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+}
+
+.product-subnav__link--current {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--jasada-accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+/* ——— Long-form (policy) text ——— */
+.legal-prose {
+  max-width: 42rem;
+}
+
+.legal-prose h2 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.33;
+  margin: 2.5rem 0 var(--cds-spacing-04, 0.75rem);
+}
+
+.legal-prose h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 1.5rem 0 var(--cds-spacing-03, 0.5rem);
+}
+
+.legal-prose p,
+.legal-prose li {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.legal-prose p {
+  margin: 0 0 var(--cds-spacing-05, 1rem);
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  margin: 0 0 var(--cds-spacing-05, 1rem);
+  padding-left: 1.5rem;
+}
+
+.legal-prose ul {
+  list-style: disc;
+}
+
+.legal-prose ol {
+  list-style: decimal;
+}
+
+.legal-prose li {
+  margin-bottom: var(--cds-spacing-03, 0.5rem);
+}
+
+.legal-prose > :first-child {
+  margin-top: 0;
+}
+
+/* Key-disclosure block */
+.callout {
+  margin: var(--cds-spacing-05, 1rem) 0 var(--cds-spacing-06, 1.5rem);
+  padding: var(--cds-spacing-05, 1rem) var(--cds-spacing-06, 1.5rem);
+  border-left: 4px solid var(--jasada-accent);
+  background: var(--cds-layer-01, #f4f4f4);
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}
+
+.legal-prose .callout__title {
+  font-weight: 600;
+  margin: 0 0 var(--cds-spacing-03, 0.5rem);
+}
+
+/* Overview capability cards */
+.product-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--cds-spacing-05, 1rem);
+  margin-bottom: var(--cds-spacing-05, 1rem);
+}
+
+@media (min-width: 672px) {
+  .product-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.product-card {
+  border-top: 3px solid var(--jasada-accent);
+}
+
+.legal-prose .product-card__title {
+  margin: 0 0 var(--cds-spacing-03, 0.5rem);
+  font-size: 1.125rem;
+}
+
+.legal-prose .product-card__text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+
+/* ——— SMS opt-in demonstration mockups (static, non-interactive) ——— */
+.mock-frame {
+  margin: var(--cds-spacing-05, 1rem) 0 var(--cds-spacing-06, 1.5rem);
+  border: 2px dashed var(--jasada-accent-deep);
+  background: #ffffff;
+  user-select: none;
+}
+
+.legal-prose .mock-frame__banner {
+  margin: 0;
+  padding: var(--cds-spacing-02, 0.25rem) var(--cds-spacing-04, 0.75rem);
+  background: #161616;
+  color: #ffffff;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mock-frame__body {
+  padding: var(--cds-spacing-05, 1rem);
+}
+
+.mock-frame__caption {
+  padding: var(--cds-spacing-03, 0.5rem) var(--cds-spacing-04, 0.75rem);
+  border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.legal-prose .mock-heading {
+  margin: 0 0 var(--cds-spacing-04, 0.75rem);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.legal-prose .mock-subheading {
+  margin: 0 0 var(--cds-spacing-04, 0.75rem);
+  font-size: 0.875rem;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.mock-field {
+  margin-bottom: var(--cds-spacing-04, 0.75rem);
+}
+
+.mock-field__label {
+  display: block;
+  margin-bottom: var(--cds-spacing-02, 0.25rem);
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.mock-field__box {
+  display: block;
+  padding: var(--cds-spacing-03, 0.5rem) var(--cds-spacing-04, 0.75rem);
+  background: var(--cds-field-01, #f4f4f4);
+  border-bottom: 1px solid var(--cds-border-strong-01, #8d8d8d);
+  font-size: 0.875rem;
+}
+
+.mock-button {
+  display: inline-block;
+  padding: var(--cds-spacing-04, 0.75rem) var(--cds-spacing-07, 2rem);
+  background: #0f62fe;
+  color: #ffffff;
+  font-size: 0.875rem;
+}
+
+.mock-button--secondary {
+  background: #393939;
+}
+
+.mock-consent {
+  display: flex;
+  gap: var(--cds-spacing-04, 0.75rem);
+  align-items: flex-start;
+  margin: var(--cds-spacing-05, 1rem) 0;
+}
+
+.mock-checkbox {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15rem;
+  border: 2px solid #161616;
+  background: #ffffff;
+}
+
+.legal-prose .mock-consent__text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+
+.mock-sr-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.legal-prose .mock-sms__from {
+  margin: 0 0 var(--cds-spacing-02, 0.25rem);
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.legal-prose .mock-sms__bubble {
+  display: inline-block;
+  max-width: 20rem;
+  margin: 0;
+  padding: var(--cds-spacing-04, 0.75rem) var(--cds-spacing-05, 1rem);
+  border-radius: 1rem;
+  background: #e0e0e0;
+  font-size: 0.875rem;
+}

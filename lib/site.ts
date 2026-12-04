@@ -1,8 +1,10 @@
 /** Site copy and links migrated from https://jasadallc.godaddysites.com */
 
 export const SITE = {
+  /** Canonical public origin (used for metadata, robots and sitemap). */
+  url: "https://jasada.com",
   title: "JASADA, LLC ",
-  heroHeading: "Experienced Consulting - New Website Coming Soon",
+  heroHeading: "Experienced Consulting",
   heroSubheading: "Helping you design success!",
   /** Served from /public (source asset under static/). */
   emblemPath: "/WhtGldEmblem.jpg",
@@ -37,3 +39,18 @@ export const HISTORY_TEASER = `${HISTORY_P1.slice(0, 268).trim()}…`;
 
 /** Full history shown when expanded. */
 export const HISTORY_FULL: readonly string[] = [HISTORY_P1, HISTORY_P2, HISTORY_P3];
+
+/**
+ * "Our expertise" copy. Every statement is drawn from the company history above
+ * and the existing "Why us?" description; do not add credentials or claims here
+ * that are not already supported by the published history.
+ */
+export const EXPERTISE_INTRO =
+  "Since 1983, JASADA ventures have paired business consulting with practical technology, from custom software and inventory control to application packages built for businesses, schools and state agencies. Today we work with selected partners and clients to find the right skillset or tool and to create and refine a plan for success.";
+
+export const EXPERTISE_AREAS: readonly string[] = [
+  "Software and application development",
+  "Inventory control and operations systems",
+  "Strategic alliances and partner selection",
+  "Planning and guidance for business success",
+];
