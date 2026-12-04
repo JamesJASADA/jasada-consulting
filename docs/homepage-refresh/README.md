@@ -72,9 +72,10 @@ utility classes (homepage and footer now use explicit spacing).
 
 ## Open items for review
 
-- The emblem notice still reads "registered trademark recorded with the State of
-  New Mexico Secretary of State (1989)", while the history says the emblem was
-  "registered with" the Secretary of State. Left unchanged; consider aligning.
+- Resolved: the owner confirmed the emblem (trademark) was registered with the
+  New Mexico Secretary of State, so the existing notice ("registered trademark
+  recorded with the State of New Mexico Secretary of State (1989)") and the
+  history wording ("originally registered ... in February 1989") are both accurate. No change.
 - "JASADA Trucking, Inc." was a link on the original site. Its target is
   unknown, so it is plain text.
 - Whether JASADA Trucking, Inc. and JASADA Venture Capital, LLC are active is
