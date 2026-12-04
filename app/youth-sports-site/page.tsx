@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { Button, Link, Tile } from "@carbon/react";
 import { ContactEmailLink } from "@/components/ProductBits";
 import { ProductPage } from "@/components/ProductPage";
+import { pageMetadata, YSS_DESCRIPTION, YSS_TITLE } from "@/lib/seo";
 import { YSS, YSS_PATHS } from "@/lib/youth-sports-site";
 
-export const metadata: Metadata = {
-  title: "Youth Sports Site",
-  description:
-    "Youth Sports Site is a JASADA platform designed to help independent youth sports organizations manage their websites, teams, rosters, schedules, documents and member communications.",
-  alternates: { canonical: YSS_PATHS.overview },
-};
+export const metadata: Metadata = pageMetadata({
+  title: YSS_TITLE,
+  absoluteTitle: true,
+  description: YSS_DESCRIPTION,
+  path: YSS_PATHS.overview,
+});
 
 const capabilities = [
   {
@@ -77,7 +78,7 @@ export default function YouthSportsSitePage() {
         organizations.
       </p>
 
-      <h2>Member communications</h2>
+      <h2>How member communications work</h2>
       <p>
         Organizations use the platform to send operational information such as
         schedule changes, location updates and administrative announcements. Text

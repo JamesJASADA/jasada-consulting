@@ -6,14 +6,15 @@ import {
   MockupFrame,
 } from "@/components/ProductBits";
 import { ProductPage } from "@/components/ProductPage";
+import { pageMetadata } from "@/lib/seo";
 import { YSS, YSS_PATHS } from "@/lib/youth-sports-site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Youth Sports Site SMS Opt-In Demonstration",
   description:
     "A walkthrough of the intended Youth Sports Site SMS consent workflow, using fictional information. This page does not collect any information.",
-  alternates: { canonical: YSS_PATHS.smsOptIn },
-};
+  path: YSS_PATHS.smsOptIn,
+});
 
 const ORG = "Example Youth Organization";
 

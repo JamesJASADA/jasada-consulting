@@ -1,6 +1,8 @@
 import { Breadcrumb, BreadcrumbItem, Column, Grid, Link } from "@carbon/react";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteShell } from "@/components/SiteShell";
+import { productBreadcrumbJsonLd } from "@/lib/seo";
 import { YSS, YSS_NAV, YSS_PATHS } from "@/lib/youth-sports-site";
 
 type Props = {
@@ -26,6 +28,7 @@ export function ProductPage({
 
   return (
     <SiteShell>
+      <JsonLd data={productBreadcrumbJsonLd(current, title)} />
       <div className="product-page cds--padding-top-07 cds--padding-bottom-09">
         <Grid narrow>
           <Column lg={12} md={8} sm={4}>

@@ -1,5 +1,7 @@
 import { ArrowRight, Code, Partnership, Roadmap } from "@carbon/icons-react";
+import type { Metadata } from "next";
 import { BrandLogo } from "@/components/BrandLogo";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteShell } from "@/components/SiteShell";
 import {
@@ -15,8 +17,21 @@ import {
   WHY_CLOSING,
   WHY_POINTS,
 } from "@/lib/home-content";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  ORGANIZATION_JSON_LD,
+  pageMetadata,
+} from "@/lib/seo";
 import { EMBLEM_IMAGE_ALT, EMBLEM_TRADEMARK_NOTICE, SITE } from "@/lib/site";
 import { YSS, YSS_PATHS } from "@/lib/youth-sports-site";
+
+export const metadata: Metadata = pageMetadata({
+  title: HOME_TITLE,
+  absoluteTitle: true,
+  description: HOME_DESCRIPTION,
+  path: "/",
+});
 
 const CAPABILITY_ICONS = {
   consulting: Roadmap,
@@ -27,6 +42,7 @@ const CAPABILITY_ICONS = {
 export default function Home() {
   return (
     <SiteShell flush>
+      <JsonLd data={ORGANIZATION_JSON_LD} />
       <Hero />
       <Capabilities />
       <Products />
