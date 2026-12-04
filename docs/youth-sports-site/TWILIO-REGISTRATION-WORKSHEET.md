@@ -6,6 +6,8 @@ Internal planning aid. Not public site content. Nothing here has been submitted,
 
 **Update (2026-12-03, homepage refresh, merge `9ea61f9`):** the corporate homepage, header and footer were redesigned. The six URLs below and their policy text are unchanged (body text verified identical) and were re-verified live without authentication (`verify:site` 374/374 on production). The footer now carries the copyright "Copyright © 1983–2026 JASADA, LLC — All rights reserved." Nothing was submitted to Twilio.
 
+**Update (2026-12-03, J02 technical SEO, merge `a2fccf7`):** the registration was submitted by the owner and is awaiting approval. J02 did not change the text of the privacy policy, SMS terms or SMS opt-in demonstration (verified identical) and the three URLs remain public and unauthenticated. Page metadata (Open Graph, structured data) was added; `www.jasada.com` now redirects (308) to `jasada.com`, so reviewers using either host reach the same page.
+
 ## Final public URLs (live, no authentication)
 
 | Page | URL |

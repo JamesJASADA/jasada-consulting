@@ -129,4 +129,6 @@ See `TEST-RESULTS` below and `screenshots/`.
 
 Not tested: real devices and screen readers.
 
+Subsequent work: J02 technical SEO is recorded in `docs/j02-technical-seo/README.md` (the homepage title and description changed there; the H1 and design did not).
+
 Follow-up (documentation only, not changed): SPF covers only `secureserver.net` and no DMARC record was found.

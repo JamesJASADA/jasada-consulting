@@ -87,3 +87,11 @@ Merge `9ea61f9`, deployment `jasada-consulting-eb66ol9yx`. Full results are in `
 - `BASE_URL=https://jasada.com npm run verify:site`: ALL CHECKS PASSED (374).
 - `/youth-sports-site`, `/privacy`, `/terms`, `/sms-terms`, `/sms-opt-in` and `/support` return 200 without authentication on `jasada.com` and `www.jasada.com`; body text of all six is identical to the earlier production content. `robots.txt` and `sitemap.xml` return 200.
 - No horizontal overflow: 84 page and width combinations (7 pages by 12 widths).
+
+## J02 technical SEO (production, 2026-12-03)
+
+Merge `a2fccf7`, deployment `jasada-consulting-3q5o9mh7f`. Full results are in `docs/j02-technical-seo/README.md`.
+
+- `verify:site` on production: ALL CHECKS PASSED (552; 560 with the `www` redirect checks).
+- Privacy, terms, SMS terms, SMS opt-in and support bodies are text-identical to before; titles and descriptions of those five pages are unchanged. The overview H2 "Member communications" became "How member communications work".
+- All Youth Sports Site pages (including `sms-opt-in`, `sms-terms`, `privacy`) return 200 without authentication on `jasada.com`; `www.jasada.com` redirects to the same path on the apex with a 308.

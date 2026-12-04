@@ -6,7 +6,7 @@ Status: **published to production on 2026-12-03** at https://jasada.com.
 - Merge commit on `main`: `1e2deef` (feature commits `8a102d8`, `0f3c8ba`).
 - Production deployment: `jasada-consulting-d60bqwku7` (Ready; aliases `jasada.com`, `www.jasada.com`).
 - Previous production deployment, for rollback: `jasada-consulting-i46758sh6`.
-- Superseded as the current production state by the homepage refresh (merge `9ea61f9`, deployment `jasada-consulting-eb66ol9yx`; see `docs/homepage-refresh/README.md`). The six Youth Sports Site pages and their policy text were not changed by it and were verified identical, and the homepage and footer were refreshed. Rollback target is now `jasada-consulting-k9vrrvxjt`.
+- Superseded as the current production state by the homepage refresh (merge `9ea61f9`, deployment `jasada-consulting-eb66ol9yx`; see `docs/homepage-refresh/README.md`). The six Youth Sports Site pages and their policy text were not changed by it and were verified identical, and the homepage and footer were refreshed. Then J02 (technical SEO, merge `a2fccf7`, deployment `jasada-consulting-3q5o9mh7f`; see `docs/j02-technical-seo/README.md`) changed only the overview title, description and one heading, plus metadata and structured data on all pages. Policy, SMS terms and opt-in body text is unchanged. Rollback target is now `jasada-consulting-l4lbc0eb1`.
 
 This folder documents the introduction of Youth Sports Site as a JASADA product on jasada.com.
 
