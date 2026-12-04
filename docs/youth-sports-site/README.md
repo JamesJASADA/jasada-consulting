@@ -1,6 +1,11 @@
 # Youth Sports Site introduction: project record
 
-Branch: `feature/youth-sports-site-intro` (not pushed, not merged, not deployed).
+Status: **published to production on 2026-12-03** at https://jasada.com.
+
+- Feature branch: `feature/youth-sports-site-intro` (kept on GitHub).
+- Merge commit on `main`: `1e2deef` (feature commits `8a102d8`, `0f3c8ba`).
+- Production deployment: `jasada-consulting-d60bqwku7` (Ready; aliases `jasada.com`, `www.jasada.com`).
+- Previous production deployment, for rollback: `jasada-consulting-i46758sh6`.
 
 This folder documents the introduction of Youth Sports Site as a JASADA product on jasada.com.
 
@@ -39,17 +44,22 @@ Where things live: copy and shared constants are in `lib/youth-sports-site.ts` (
 - Controller/processor status is described in plain language and explicitly not asserted as a legal classification.
 - The opt-in demonstration is labelled as mockups and not as screenshots of a working implementation. Keyword handling and automated responses are not presented as verified behavior.
 
-## Decisions awaiting owner approval before production publication
+## Decisions
 
-1. **Policy and terms text.** Drafts are ready for review (`privacy`, `terms`, `sms-terms`). "Last updated" is set to December 3, 2026 (`YSS.lastUpdated`); update it when you approve publication.
-2. **Legal name.** Pages use "JASADA, LLC" as published today. Confirm the exact registered legal name.
-3. **Legal review (recommended, not a blocker to testing).** Particularly the sentence "this information won't be shared with any third parties" (Twilio-required verbatim text) alongside the description of service-provider processing, and the youth participant information section.
-4. **Formal controller/processor classification** for JASADA is left undetermined and needs review.
-5. **Google wording** (privacy policy section 5) was qualified before publication: it now says sign-in with Google and Google integrations "may" be available, describes access as "intended" to be limited to what an administrator authorizes, and no longer claims adherence to the Google API Services User Data Policy or Limited Use. Before any Google API scope that handles Google user data goes live, review that policy's requirements and update this section to match the verified implementation.
-6. **Service providers** are described by category and not named. Decide whether to name them (for example the SMS and hosting providers) once confirmed.
-7. **Statements phrased as design intent** ("designed to keep a record of consent", "intended to identify that organization"). Confirm or soften as the real implementation is documented.
-8. **Misuse wording** in the terms ("JASADA and participating organizations may take appropriate steps to address misuse") is deliberately minimal and is not a termination provision. Confirm.
-9. **Home-page expertise copy** is new wording derived from the published history. Confirm you are comfortable with it.
+Approved by the owner on 2026-12-03 and applied before publication:
+
+- `contact@jasada.com` is the only public contact; JASADA corporate identity and the homepage expertise wording are retained.
+- Acceptable-use wording is retained; service providers are described by category; controller/processor classification remains **undetermined**.
+- Policy "Last updated" dates are December 3, 2026 (the publication date). Update `YSS.lastUpdated` in `lib/youth-sports-site.ts` whenever policy text changes.
+- Google wording was qualified before publication: sign-in with Google and Google integrations are described as something the platform "may" offer, access is described as "intended" to be limited to what an administrator authorizes, and the policy no longer claims adherence to the Google API Services User Data Policy or Limited Use. Before any Google API scope that handles Google user data goes live, review that policy's requirements and update privacy section 5 to match the verified implementation.
+- Illustrative SMS mockups remain explicitly distinct from verified implementation evidence.
+
+Still open (recommendations, not blockers):
+
+1. Legal review of the policies, particularly "this information won't be shared with any third parties" (Twilio-required verbatim text) alongside the description of service-provider processing, and the youth participant information section.
+2. Formal controller/processor classification.
+3. Statements phrased as design intent ("designed to keep a record of consent", "intended to identify that organization") should be confirmed or softened once the real implementation is documented.
+4. Confirm the exact registered legal name (pages say "JASADA, LLC").
 
 ## Missing information (not blocking the website)
 
@@ -72,9 +82,10 @@ Recommended follow-up (separate task, owner decision): confirm how outgoing mail
 ## Deployment and rollback
 
 - Vercel project `jasada-consulting` is connected to GitHub `JamesJASADA/jasada-consulting`; production branch is `main`. **Merging to `main` publishes to jasada.com.**
-- Nothing has been pushed. Sequence once authorized: push the feature branch (creates a Vercel preview; previews may require Vercel login), review, then merge to `main`, then verify production with `BASE_URL=https://jasada.com npm run verify:site`.
-- Rollback: Vercel instant rollback to the previous production deployment (`jasada-consulting-i46758sh6`), or `git revert` the merge commit and push.
-- No environment variables, DNS or project settings need to change for this release.
+- Process followed: pushed the feature branch, verified the Vercel preview (`jasada-consulting-fcavfob64`, protected by Vercel SSO, so it was fetched with `vercel curl` and compared with the locally verified build), merged to `main` with a merge commit, then verified production.
+- Rollback: Vercel instant rollback to the previous production deployment (`jasada-consulting-i46758sh6`), or `git revert -m 1 1e2deef` and push.
+- No environment variables, DNS or project settings were changed for this release.
+- Pushing any later commit to `main` (including documentation-only commits) triggers a new production deployment; re-run `BASE_URL=https://jasada.com npm run verify:site` afterward.
 
 ## Running the checks
 

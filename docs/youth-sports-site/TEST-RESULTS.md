@@ -1,13 +1,13 @@
 # Test results
 
-Date: 2026-12-03. Branch `feature/youth-sports-site-intro`. Tested against a local production build (`next build` then `next start -p 3100`) in the Cursor browser. Nothing was deployed.
+Date: 2026-12-03. Branch `feature/youth-sports-site-intro`. Tested against a local production build (`next build` then `next start -p 3100`) in the Cursor browser. The sections below record pre-publication (local and preview) and production results.
 
 | Check | Result |
 |---|---|
 | `npm run lint` (ESLint) | Pass, no warnings |
 | `npx tsc --noEmit` | Pass |
 | `npm run build` | Pass. All routes prerendered as static: `/`, six `/youth-sports-site/*` pages, `/robots.txt`, `/sitemap.xml` |
-| `npm run verify:site` (206 automated checks) | **All pass** (details below) |
+| `npm run verify:site` (213 automated checks, local) | **All pass** (details below). Re-run after the pre-publication Google wording change: 213/213. |
 | Homepage regression | Visible text diff of live jasada.com vs. local home shows only the intended changes: header "Youth Sports Site" item, hero heading, expertise copy, Products section, footer links. All other sections, the emblem, trademark notices and `mailto:` are identical. |
 | Desktop browser (about 1440px) | Pass: pages render, header highlights "Youth Sports Site" on product pages, breadcrumb and product navigation present |
 | Mobile browser (390px, emulated) | Pass: no horizontal scroll; product navigation, footer links and consent mockup readable |
@@ -45,7 +45,31 @@ Date: 2026-12-03. Branch `feature/youth-sports-site-intro`. Tested against a loc
 
 - Not tested on real devices or other browsers; mobile was emulated in a Chromium-based browser.
 - No automated accessibility audit tool (such as axe) was run; checks were structural and keyboard-based.
-- Preview and production URLs have not been tested because nothing has been pushed or deployed. After authorization, re-run `BASE_URL=https://jasada.com npm run verify:site`.
+- Production was tested on 2026-12-03 (see below). Re-run `BASE_URL=https://jasada.com npm run verify:site` after any later change to `main`.
 - The mobile hamburger menu is deferred by request. Below about 1056px the header link list is hidden (existing behavior); product pages are reachable from the home Products section, the footer and the product navigation.
 - Policy text is a draft pending owner approval and recommended legal review; see `README.md`.
 - Carbon spacing utility classes used by the existing home page (`cds--margin-*`, `cds--padding-*`) are not defined in this build, so existing home-page spacing is tight. This was left unchanged to avoid altering the corporate layout; new pages use explicit spacing.
+
+## Preview deployment (2026-12-03)
+
+- Preview `jasada-consulting-fcavfob64` built Ready from branch commit `0f3c8ba`. It is protected by Vercel SSO (HTTP 302 to Vercel login without credentials), so public access cannot be assessed on previews.
+- Fetched through `vercel curl`: all 6 product pages, home, `robots.txt` and `sitemap.xml` returned 200, and the visible text of every one matched the locally verified build exactly. The removed Google compliance wording was absent.
+
+## Production deployment (2026-12-03)
+
+Merge commit `1e2deef` on `main`; deployment `jasada-consulting-d60bqwku7`, status Ready, aliased to `jasada.com` and `www.jasada.com`.
+
+| Check | Result |
+|---|---|
+| `BASE_URL=https://jasada.com npm run verify:site` | **ALL CHECKS PASSED (213/213)** |
+| Unauthenticated access | All 6 product pages, `robots.txt` and `sitemap.xml` return 200 to plain `curl` with no credentials; `www.jasada.com` also serves the product pages |
+| Metadata | Every product page has a unique title, description and canonical `https://jasada.com/...` URL; no `noindex`; home metadata unchanged |
+| `robots.txt` | `Allow: /` and `Sitemap: https://jasada.com/sitemap.xml` |
+| `sitemap.xml` | Lists the home page and all 6 product pages |
+| Homepage regression | Same sections, emblem, trademark notices and email link; history expander still expands; "Coming Soon" and the "(Add historical expertise here)" placeholder are gone |
+| Navigation | Header "Youth Sports Site" link opens the product page; header "Contact" from a product page goes to `/#contact`; calendar icon from a product page goes to `/#contact`; footer links and product navigation resolve on every page (also covered by the script) |
+| Layout | No horizontal overflow on any of 7 pages at 360, 390, 768, 1056 and 1440px (35 combinations); mobile consent mockup checked in a 390px emulated viewport |
+| Public consent demonstration | `/youth-sports-site/sms-opt-in` loads without authentication, labelled as a mockup with fictional data, with no form controls |
+| Organization references | No references to any specific participating organization or other projects on any production page |
+| Private information | No EIN, street address, personal phone number, or email other than `contact@jasada.com` (and fictional `@example.com`) on any page |
+| Unverified claims | No Google API policy or Limited Use claim, no certification or security guarantee; policy "Last updated" is December 3, 2026 |

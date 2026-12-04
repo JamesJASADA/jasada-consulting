@@ -2,6 +2,40 @@
 
 Internal planning aid. Not public site content. Nothing here has been submitted, and no Twilio account was accessed.
 
+**Status (2026-12-03): public pages are published and verified on production** (merge commit `1e2deef`, `npm run verify:site` 213/213 against https://jasada.com).
+
+## Final public URLs (live, no authentication)
+
+| Page | URL |
+|---|---|
+| Product | https://jasada.com/youth-sports-site |
+| Privacy policy | https://jasada.com/youth-sports-site/privacy |
+| Platform terms of service | https://jasada.com/youth-sports-site/terms |
+| SMS terms | https://jasada.com/youth-sports-site/sms-terms |
+| SMS consent demonstration (mockups) | https://jasada.com/youth-sports-site/sms-opt-in |
+| Support | https://jasada.com/youth-sports-site/support |
+| Business website (corporate) | https://jasada.com |
+
+## Ready vs. outstanding
+
+**Ready for submission**
+
+- Privacy Policy URL and Terms URL (`/sms-terms`), both public, with the verbatim non-sharing clause, STOP/HELP/START/UNSTOP, message frequency and rates, carrier-liability statement, voluntary-consent statement and the support contact.
+- Corporate business website, live and without placeholder or "coming soon" wording.
+- Use-case category, use-case description, sample messages and proposed automated-response wording (drafts below).
+- Public explanation of the intended consent workflow (supplementary only).
+
+**Outstanding (cannot be completed from the website)**
+
+- Verified screenshots or a hosted document of the real authenticated consent workflow, to use as the opt-in evidence URL. The published demonstration is explicitly mockups and is not that evidence.
+- The real consent screen must show the same disclosure and link to the same Privacy and SMS Terms URLs.
+- Per-organization end-business details (legal name, EIN, address, contact, website) for each registration.
+- JASADA's ISV Primary profile status in Twilio (not accessed).
+- Confirmation of actual keyword handling and automated responses (the wording below is proposed, not verified behavior).
+- Confirmation of sender naming, message-volume estimate, and a notification email.
+- Exact registered legal name of JASADA, LLC.
+- Legal review of the published policies (recommended).
+
 Sources: Twilio's Toll-Free Verification Onboarding Guide (help.twilio.com/articles/13264118705051) and Twilio error 30804 documentation, reviewed on 2026-12-03. Re-check before submitting; Twilio's requirements change.
 
 ## Verified requirements (from Twilio documentation)
@@ -63,14 +97,6 @@ Bracketed items require information or evidence not yet available. Do not submit
 
 > Youth Sports Site is a multi-organization platform. This submission is for [Organization Name] as the end business. JASADA, LLC operates the platform and its authenticated opt-in workflow. Consent is optional, separate from email preferences, and not a condition of participation. Public policies: [Privacy URL], [SMS Terms URL]. Workflow evidence: [evidence URL].
 
-## Gaps before submission
+## Remaining gaps before submission
 
-1. Verified screenshots (or a hosted document) of the actual consent workflow, showing the unchecked checkbox, the full disclosure and links.
-2. The real consent screen must display the same disclosure and link to the same Privacy and SMS Terms URLs as published.
-3. End-business details for each organization (legal name, EIN, address, contact, website).
-4. JASADA Primary compliance profile approved in Twilio (status unknown; not accessed).
-5. Confirmation of actual keyword handling and automated responses.
-6. Confirmation of sender naming (organization name in messages, as the drafts assume).
-7. Support/HELP contact: currently `contact@jasada.com` only. A phone or toll-free HELP number is not published.
-8. Owner approval and counsel review of the published policies.
-9. See the SPF follow-up in `README.md`: support and HELP replies come from `contact@jasada.com`.
+See "Outstanding" at the top of this file. Also note the SPF follow-up in `README.md`: support and HELP replies come from `contact@jasada.com`, and a phone or toll-free HELP number is not published.
