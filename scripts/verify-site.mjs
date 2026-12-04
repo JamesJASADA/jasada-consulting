@@ -188,6 +188,7 @@ const banned = [
   [/coming soon|under construction|Add historical expertise/i, "outdated under-construction wording"],
   [/\bEIN\b|\b\d{2}-\d{7}\b/, "EIN or tax identifier"],
   [/\b\d{1,5} [A-Z][a-z]+ (Street|St\.|Avenue|Ave\.|Road|Rd\.|Blvd|Drive|Dr\.)\b/, "street address"],
+  [/API Services User Data Policy|Limited Use/i, "unverified Google compliance claim"],
   [/HIPAA|SOC ?2|ISO ?27001|GDPR|CCPA|COPPA|certified|encrypt|compliant|(?<!cannot )(?<!not )guarantees? (the )?(security|deletion)/i, "unsupported compliance or security claim"],
 ];
 for (const path of ALL_PAGES) {

@@ -109,25 +109,19 @@ export default function PrivacyPage() {
 
       <h2>5. Account sign-in and Google</h2>
       <p>
-        Where sign-in with Google is offered, Google tells us that you have
-        authenticated and shares basic profile information, such as your name
-        and email address. We do not receive your Google password.
+        Youth Sports Site may allow some users to sign in with Google or to
+        connect Google services to an organization&apos;s account. These
+        features may not be available to every organization or user. If you use
+        one, Google shares with the platform the information needed to sign you
+        in, such as your name and email address, and the platform does not
+        receive your Google password.
       </p>
       <p>
-        Where an authorized administrator chooses to connect an optional Google
-        service to their organization&apos;s account, the platform accesses only
-        the Google data that the administrator authorizes, and uses it only to
-        provide the feature that was connected. The administrator can revoke
-        that access from their Google Account settings. JASADA&apos;s use of
-        information received from Google APIs adheres to the{" "}
-        <Link
-          href="https://developers.google.com/terms/api-services-user-data-policy"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Google API Services User Data Policy
-        </Link>
-        , including the Limited Use requirements.
+        If an authorized administrator connects a Google service, the platform
+        is intended to access only the Google data that the administrator
+        authorizes and to use it only to provide the connected feature. An
+        administrator can review or revoke access in their Google Account
+        settings. Google handles your information under its own privacy policy.
       </p>
 
       <h2>6. Email communications</h2>
@@ -171,8 +165,8 @@ export default function PrivacyPage() {
       <p>
         We use service providers to operate the platform. These include hosting
         and infrastructure providers, providers that deliver email and text
-        messages (including mobile number verification codes), and Google where
-        you use Google sign-in or an authorized Google integration. These
+        messages (including mobile number verification codes), and Google if you
+        use a Google sign-in or integration feature. These
         providers handle information as needed to provide their services to the
         platform.
       </p>
